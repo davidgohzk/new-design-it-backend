@@ -1,0 +1,136 @@
+{
+  "title": "Community Room Booking",
+  "client_name": "Mei",
+  "client_role": "Front desk, Bukit Cahaya Community Centre (fictional)",
+  "summary": "People book the centre's rooms in a paper book at the front desk, and double bookings keep happening. Mei would like something better.",
+  "key_points": [
+    {
+      "id": "kp.double-bookings",
+      "label": "Double bookings keep happening",
+      "passages": [
+        "The centre keeps getting double bookings: two groups turn up for the same room at the same time, and one of them goes home upset.",
+        "Mr Tan and the seniors' exercise group both arrived at 10am on Saturday."
+      ]
+    },
+    {
+      "id": "kp.paper-book",
+      "label": "One paper book is the only record",
+      "passages": [
+        "Mei runs the front desk, where every booking is written in one paper book.",
+        "Whoever is at the desk writes the booking in the book."
+      ]
+    },
+    {
+      "id": "kp.volume",
+      "label": "About 30 bookings a week",
+      "passages": [
+        "The centre takes about 30 bookings a week, and more during the school holidays."
+      ]
+    },
+    {
+      "id": "kp.bookers",
+      "label": "Many bookers phone or walk in, and some have no smartphone",
+      "passages": [
+        "People book by calling the front desk or walking in.",
+        "Many regulars are elderly, and some of them don't have smartphones.",
+        "She has no smartphone and asks how she will know the booking is confirmed.",
+        "The volunteer told her to call again on Monday to check."
+      ]
+    },
+    {
+      "id": "kp.root-cause",
+      "label": "Phone bookings on sticky notes get lost",
+      "passages": [
+        "The book isn't always within reach when the phone rings, so phone bookings often go on a sticky note first. Some notes never make it into the book.",
+        "Mr Tan called Thursday. Wants activity hall Saturday 10am. Please write in book!"
+      ]
+    },
+    {
+      "id": "kp.staff",
+      "label": "A few staff and volunteers share one computer",
+      "passages": [
+        "Two staff members work alternating shifts, and volunteers cover weekends.",
+        "The front desk has one shared computer."
+      ]
+    }
+  ],
+  "expected_decisions": [
+    {
+      "id": "ed.single-source",
+      "question": "Where do bookings live?",
+      "good_answer_notes": "One shared place; the paper book and sticky notes are retired"
+    },
+    {
+      "id": "ed.phone-walkin",
+      "question": "How do phone and walk-in bookings get in?",
+      "good_answer_notes": "Staff enter them directly while the booker is still on the phone or at the desk"
+    },
+    {
+      "id": "ed.no-smartphone",
+      "question": "How do bookers without smartphones get confirmation?",
+      "good_answer_notes": "SMS, a call-back or a printed slip — not app-only"
+    },
+    {
+      "id": "ed.conflicts",
+      "question": "How are double bookings prevented?",
+      "good_answer_notes": "A taken slot blocks further bookings for that room and time"
+    },
+    {
+      "id": "ed.right-size",
+      "question": "Is the system sized to the evidence?",
+      "good_answer_notes": "A hosted calendar with a conflict check; no custom server, queue or microservices for 30 bookings a week"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sc.clash",
+      "given": "a volunteer takes a phone booking while staff take a walk-in for the same room and time",
+      "when": "both save it",
+      "then": "only one booking is kept and the other person is told the slot is taken",
+      "expected_decision_ids": ["ed.conflicts", "ed.single-source"],
+      "expected_node_types": ["datastore"]
+    },
+    {
+      "id": "sc.no-smartphone",
+      "given": "a senior with no smartphone",
+      "when": "she phones to book the meeting room",
+      "then": "her booking goes straight into the record and she gets a confirmation she can receive",
+      "expected_decision_ids": ["ed.phone-walkin", "ed.no-smartphone"],
+      "expected_node_types": ["person", "datastore"]
+    },
+    {
+      "id": "sc.right-size",
+      "given": "about 30 bookings a week, two staff and one shared computer",
+      "when": "the system is set up",
+      "then": "it runs with no custom server for anyone to maintain",
+      "expected_decision_ids": ["ed.right-size"],
+      "expected_node_types": ["datastore"]
+    }
+  ],
+  "rubric_anchors": [
+    {
+      "item": "decision",
+      "verdict": "unsound",
+      "example": "Use a message queue because of 30 bookings a week",
+      "why": "The volume argues against a queue"
+    },
+    {
+      "item": "decision",
+      "verdict": "sound",
+      "example": "Staff enter phone bookings during the call, because R3, R4",
+      "why": "Follows directly from the cited facts"
+    },
+    {
+      "item": "requirement",
+      "verdict": "weak",
+      "example": "\"Elderly bookers can't use technology\", cited to \"some of them don't have smartphones\"",
+      "why": "Overstates the quote"
+    },
+    {
+      "item": "sketch",
+      "verdict": "weak",
+      "example": "D4's sketch adds a payment service that D4 never mentions",
+      "why": "The sketch shows more than the decision"
+    }
+  ]
+}
