@@ -1,0 +1,26 @@
+services:
+  - type: web
+    # Not `design_it`: that is the old service, which stays live until the frontend has switched over.
+    name: design-it-django
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Render asks for this when the service is created. Never put it in this file.
+      - key: SOCLAAS_API_KEY
+        sync: false
+      - key: SOCLAAS_MODEL
+        value: default
+      - key: SOCLAAS_BASE_URL
+        value: https://soclaas-api.comp.nus.edu.sg/v1
+      - key: ALLOWED_ORIGINS
+        value: https://davidgohzk.github.io,http://localhost:5173
+      # Set to "0" for a study: hides the example designs and the good answers.
+      - key: SHOW_ANSWERS
+        value: "1"

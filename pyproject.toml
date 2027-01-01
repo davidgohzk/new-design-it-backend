@@ -1,0 +1,37 @@
+# Tool config only. The app is not packaged: it is served by `start.sh`, so there is no
+# [project] table and no build backend here.
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# F = real bugs (undefined names, unused imports), I = import order, B = bugbear traps,
+# UP = outdated syntax. E501 (line length) is deliberately off: prompt prose will live in this
+# repo, and reflowing a prompt changes what the model reads.
+select = ["F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.importlinter]
+root_package = "design_it"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Each package imports only the ones below it"
+type = "layers"
+layers = ["design_it.assessment", "design_it.design_document", "design_it.cases", "design_it.llm", "design_it.core"]
+
+[[tool.importlinter.contracts]]
+name = "Reading and scoring a design needs no web framework or model"
+type = "forbidden"
+source_modules = [
+    "design_it.design_document",
+    "design_it.assessment.layers",
+    "design_it.assessment.assemble",
+    "design_it.assessment.submission",
+]
+forbidden_modules = ["django", "rest_framework", "openai"]

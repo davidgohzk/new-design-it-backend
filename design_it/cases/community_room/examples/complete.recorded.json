@@ -1,0 +1,1284 @@
+{
+ "recorded_from": "81e3c2957a7951ea84020e4bd4e6b298fbea8b09a13a9c9a2b65e4d5a8cd22dd",
+ "assessed_at": "2027-01-01T22:44:09+00:00",
+ "models": [
+  "qwen4:35b"
+ ],
+ "prompt_versions": {
+  "rationale": "rationale-2",
+  "scenario_path": "scenario-path-1",
+  "link_rationale": "link-rationale-1",
+  "scenario_outcome": "scenario-outcome-1",
+  "suggestions": "suggestions-1",
+  "overall_review": "overall-review-1"
+ },
+ "replies": {
+  "rationale_runs": [
+   [
+    {
+     "itemId": "R1",
+     "verdict": "sound",
+     "reason": "Recurring double bookings are exactly two groups holding one room at once; the rule restates the problem.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "The centre keeps getting double bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "R2",
+     "verdict": "sound",
+     "reason": "A single book exists but is out of reach, so a reliable single record is the stated need.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "The book isn't always within reach when the phone rings"
+      }
+     ]
+    },
+    {
+     "itemId": "R3",
+     "verdict": "sound",
+     "reason": "Requirement repeats the stated volume and holiday peak verbatim.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "about 30 bookings a week, and more during the school holidays"
+      }
+     ]
+    },
+    {
+     "itemId": "R4",
+     "verdict": "sound",
+     "reason": "Quote establishes bookers lacking smartphones, so a non-app booking route is required.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "some of them don't have smartphones"
+      }
+     ]
+    },
+    {
+     "itemId": "R5",
+     "verdict": "sound",
+     "reason": "The booker's question establishes a confirmation need; the requirement states it generally.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "asks how she will know the booking is confirmed"
+      }
+     ]
+    },
+    {
+     "itemId": "R6",
+     "verdict": "sound",
+     "reason": "Notes that never reach the book are precisely bookings missing from the record.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "Some notes never make it into the book."
+      }
+     ]
+    },
+    {
+     "itemId": "R7",
+     "verdict": "sound",
+     "reason": "Alternating staff, weekend volunteers and one desk computer give the shared-computer need.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "Two staff members work alternating shifts, and volunteers cover weekends."
+      },
+      {
+       "source": "problem",
+       "text": "The front desk has one shared computer."
+      }
+     ]
+    },
+    {
+     "itemId": "D1",
+     "verdict": "sound",
+     "reason": "One online record answers reliance and lost notes; keeping book plus log would leave two records.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "One shared online calendar is the only record of bookings"
+      },
+      {
+       "source": "problem",
+       "text": "Some notes never make it into the book."
+      }
+     ]
+    },
+    {
+     "itemId": "D1-sketch",
+     "verdict": "sound",
+     "reason": "Desk computer writing to a single hosted calendar shows the one record; no extra elements.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "reads and writes bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "D2",
+     "verdict": "sound",
+     "reason": "Live entry at the shared desk computer serves non-smartphone bookers and stops notes being lost later.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+      },
+      {
+       "source": "problem",
+       "text": "The book isn't always within reach when the phone rings"
+      }
+     ]
+    },
+    {
+     "itemId": "D2-sketch",
+     "verdict": "sound",
+     "reason": "Booker to staff to desk computer matches the decision; nothing added.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "enters the booking"
+      }
+     ]
+    },
+    {
+     "itemId": "D3",
+     "verdict": "sound",
+     "reason": "System refusal enforces the no-overlap rule; eye-checking was the weaker alternative.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "The calendar refuses a booking when the room is already taken at that time"
+      }
+     ]
+    },
+    {
+     "itemId": "D3-sketch",
+     "verdict": "sound",
+     "reason": "Shows the calendar refusing a taken slot back to the desk; matches the decision.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "refuses a taken slot"
+      }
+     ]
+    },
+    {
+     "itemId": "D4",
+     "verdict": "sound",
+     "reason": "R5 wants a confirmation the booker can receive; SMS is such a channel, sized simply.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get a confirmation by SMS"
+      },
+      {
+       "source": "problem",
+       "text": "asks how she will know the booking is confirmed"
+      }
+     ]
+    },
+    {
+     "itemId": "D4-sketch",
+     "verdict": "sound",
+     "reason": "Calendar to SMS service to booker mirrors the decision exactly; no extra nodes.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "sends confirmation"
+      }
+     ]
+    },
+    {
+     "itemId": "D5",
+     "verdict": "sound",
+     "reason": "Low volume and one shared computer argue against a custom server; hosted service fits.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "about 30 bookings a week, and more during the school holidays"
+      },
+      {
+       "source": "problem",
+       "text": "The front desk has one shared computer."
+      }
+     ]
+    },
+    {
+     "itemId": "D5-sketch",
+     "verdict": "sound",
+     "reason": "A single hosted calendar node shows the bought-in service; nothing extra is drawn.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Use a hosted calendar service instead of building a booking system"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "itemId": "R1",
+     "verdict": "sound",
+     "reason": "Recurring double bookings are exactly two groups holding one room at once; restated as a rule.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "The centre keeps getting double bookings"
+      },
+      {
+       "source": "doc",
+       "text": "Two groups must never hold the same room at the same time"
+      }
+     ]
+    },
+    {
+     "itemId": "R2",
+     "verdict": "sound",
+     "reason": "A single paper book that is often out of reach supports one record staff can actually rely on.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "every booking is written in one paper book"
+      },
+      {
+       "source": "problem",
+       "text": "The book isn't always within reach when the phone rings"
+      }
+     ]
+    },
+    {
+     "itemId": "R3",
+     "verdict": "sound",
+     "reason": "Requirement repeats the stated volume and holiday peak without adding anything.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "about 30 bookings a week, and more during the school holidays"
+      }
+     ]
+    },
+    {
+     "itemId": "R4",
+     "verdict": "sound",
+     "reason": "Quote establishes non-smartphone bookers; phone and in-person channels match the desk context.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "some of them don't have smartphones"
+      },
+      {
+       "source": "doc",
+       "text": "Bookers without a smartphone must be able to book by phone or in person"
+      }
+     ]
+    },
+    {
+     "itemId": "R5",
+     "verdict": "weak",
+     "reason": "One booker's question supports wanting confirmation, not a universal duty plus a receive-ability condition.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "asks how she will know the booking is confirmed"
+      },
+      {
+       "source": "doc",
+       "text": "Every booker must get a confirmation they can receive"
+      }
+     ]
+    },
+    {
+     "itemId": "R6",
+     "verdict": "sound",
+     "reason": "Notes that never reach the book show the record misses bookings; the requirement closes that gap.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "Some notes never make it into the book."
+      },
+      {
+       "source": "doc",
+       "text": "Every phone booking must reach the record"
+      }
+     ]
+    },
+    {
+     "itemId": "R7",
+     "verdict": "sound",
+     "reason": "The two quotes give the alternating staff, weekend volunteers and the single shared machine.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "Two staff members work alternating shifts, and volunteers cover weekends."
+      },
+      {
+       "source": "problem",
+       "text": "The front desk has one shared computer."
+      }
+     ]
+    },
+    {
+     "itemId": "D1",
+     "verdict": "sound",
+     "reason": "R2's single reliable record and R6's lost notes both point to one online record; trade-off stated.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "One shared online calendar is the only record of bookings"
+      },
+      {
+       "source": "problem",
+       "text": "every booking is written in one paper book"
+      }
+     ]
+    },
+    {
+     "itemId": "D1-sketch",
+     "verdict": "sound",
+     "reason": "One datastore read and written by the desk computer shows the single record; nothing extra.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "reads and writes bookings"
+      },
+      {
+       "source": "doc",
+       "text": "One shared online calendar is the only record of bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "D2",
+     "verdict": "sound",
+     "reason": "R4's channels, R6's lost notes and R7's shared desk all support entering the booking during the call.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+      },
+      {
+       "source": "problem",
+       "text": "Some notes never make it into the book."
+      }
+     ]
+    },
+    {
+     "itemId": "D2-sketch",
+     "verdict": "sound",
+     "reason": "Booker to staff to desk computer mirrors the decision exactly, with no added components.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "enters the booking"
+      },
+      {
+       "source": "doc",
+       "text": "calls or walks in"
+      }
+     ]
+    },
+    {
+     "itemId": "D3",
+     "verdict": "sound",
+     "reason": "R1's no-overlap rule is enforced by refusing the clash; by-eye checking is the weaker alternative.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "The calendar refuses a booking when the room is already taken at that time"
+      },
+      {
+       "source": "problem",
+       "text": "The centre keeps getting double bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "D3-sketch",
+     "verdict": "sound",
+     "reason": "Refusal edge returned to the desk shows the decision; no extra actors or stores.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "refuses a taken slot"
+      }
+     ]
+    },
+    {
+     "itemId": "D4",
+     "verdict": "sound",
+     "reason": "R5 requires a confirmation bookers can receive; SMS is a small fit, app notification reasonably rejected.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get a confirmation by SMS"
+      },
+      {
+       "source": "problem",
+       "text": "asks how she will know the booking is confirmed"
+      }
+     ]
+    },
+    {
+     "itemId": "D4-sketch",
+     "verdict": "sound",
+     "reason": "Calendar to SMS service to booker shows SMS confirmation only; the service is implied by SMS.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "sends confirmation"
+      },
+      {
+       "source": "doc",
+       "text": "Bookers get a confirmation by SMS"
+      }
+     ]
+    },
+    {
+     "itemId": "D5",
+     "verdict": "sound",
+     "reason": "Low volume and one shared computer argue against building a custom server-backed app; trade-off noted.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "about 30 bookings a week, and more during the school holidays"
+      },
+      {
+       "source": "doc",
+       "text": "Use a hosted calendar service instead of building a booking system"
+      }
+     ]
+    },
+    {
+     "itemId": "D5-sketch",
+     "verdict": "sound",
+     "reason": "A single hosted calendar datastore shows the chosen option and adds nothing beyond it.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Hosted booking calendar [datastore]"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "itemId": "R1",
+     "verdict": "sound",
+     "reason": "The quote states double bookings occur; forbidding two groups in one room at once is the direct requirement.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "The centre keeps getting double bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "R2",
+     "verdict": "sound",
+     "reason": "Quotes show a single paper record that is sometimes unreachable; one reliable record follows.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "every booking is written in one paper book"
+      },
+      {
+       "source": "problem",
+       "text": "The book isn't always within reach when the phone rings"
+      }
+     ]
+    },
+    {
+     "itemId": "R3",
+     "verdict": "sound",
+     "reason": "Volume figure matches the cited text verbatim, including the holiday peak.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "about 30 bookings a week, and more during the school holidays"
+      }
+     ]
+    },
+    {
+     "itemId": "R4",
+     "verdict": "sound",
+     "reason": "Quote establishes non-smartphone bookers; phone or in-person booking is the minimal response, no overstatement.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "some of them don't have smartphones"
+      }
+     ]
+    },
+    {
+     "itemId": "R5",
+     "verdict": "weak",
+     "reason": "One booker's question is generalized to every booker, and \"can receive\" adds a constraint the quote does not state.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "asks how she will know the booking is confirmed"
+      }
+     ]
+    },
+    {
+     "itemId": "R6",
+     "verdict": "sound",
+     "reason": "The quote names the exact failure the requirement forbids.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "Some notes never make it into the book."
+      }
+     ]
+    },
+    {
+     "itemId": "R7",
+     "verdict": "sound",
+     "reason": "Both quotes supply the alternating staff, weekend volunteers and the single machine the requirement names.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "Two staff members work alternating shifts, and volunteers cover weekends."
+      },
+      {
+       "source": "problem",
+       "text": "The front desk has one shared computer."
+      }
+     ]
+    },
+    {
+     "itemId": "D1",
+     "verdict": "sound",
+     "reason": "R2's single reliable record and R6's need for entries to land both point to one shared calendar; sizing is minimal.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "One shared online calendar is the only record of bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "D1-sketch",
+     "verdict": "sound",
+     "reason": "Sketch shows a single datastore as the record with the desk writing to it; nothing beyond the decision.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "reads and writes bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "D2",
+     "verdict": "sound",
+     "reason": "R4, R6 and R7 together require immediate entry at the shared desk machine; rejecting later transcription addresses R6.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+      }
+     ]
+    },
+    {
+     "itemId": "D2-sketch",
+     "verdict": "sound",
+     "reason": "Sketch traces booker to staff to desk computer, exactly the decision, with no added components.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "enters the booking"
+      }
+     ]
+    },
+    {
+     "itemId": "D3",
+     "verdict": "sound",
+     "reason": "Enforcing the no-double-booking rule inside the calendar follows directly from R1; trade-off is honest.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "The calendar refuses a booking when the room is already taken at that time"
+      }
+     ]
+    },
+    {
+     "itemId": "D3-sketch",
+     "verdict": "sound",
+     "reason": "Sketch shows the calendar refusing a taken slot back to the desk; matches the decision.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "refuses a taken slot"
+      }
+     ]
+    },
+    {
+     "itemId": "D4",
+     "verdict": "sound",
+     "reason": "R5 requires a confirmation the booker can receive; SMS is a proportionate channel and the app alternative is rejected.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get a confirmation by SMS"
+      }
+     ]
+    },
+    {
+     "itemId": "D4-sketch",
+     "verdict": "sound",
+     "reason": "Sketch shows confirmation reaching the booker by SMS; the SMS service is implied by the chosen channel.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "sends confirmation"
+      }
+     ]
+    },
+    {
+     "itemId": "D5",
+     "verdict": "sound",
+     "reason": "Low weekly volume and one shared machine argue against building a custom server-backed app; sizing fits.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Use a hosted calendar service instead of building a booking system"
+      }
+     ]
+    },
+    {
+     "itemId": "D5-sketch",
+     "verdict": "sound",
+     "reason": "Sketch shows only the hosted calendar datastore; nothing extra beyond the decision.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Hosted booking calendar [datastore]"
+      }
+     ]
+    }
+   ]
+  ],
+  "link_rationale": [
+   {
+    "id": "problem>R1",
+    "verdict": "sound",
+    "reason": "Requirement restates the stated double-booking problem exactly.",
+    "quote": "The centre keeps getting double bookings"
+   },
+   {
+    "id": "problem>R2",
+    "verdict": "sound",
+    "reason": "Single paper book motivates one reliable record of bookings.",
+    "quote": "every booking is written in one paper book"
+   },
+   {
+    "id": "problem>R2",
+    "verdict": "sound",
+    "reason": "Book out of reach on calls motivates a record staff can rely on.",
+    "quote": "The book isn't always within reach when the phone rings"
+   },
+   {
+    "id": "problem>R3",
+    "verdict": "sound",
+    "reason": "Volume figure and holiday peak carried through unchanged.",
+    "quote": "about 30 bookings a week, and more during the school holidays"
+   },
+   {
+    "id": "problem>R4",
+    "verdict": "sound",
+    "reason": "Lack of smartphones motivates phone/walk-in booking channel.",
+    "quote": "some of them don't have smartphones"
+   },
+   {
+    "id": "problem>R5",
+    "verdict": "sound",
+    "reason": "Booker's question about confirmation motivates a receivable confirmation.",
+    "quote": "asks how she will know the booking is confirmed"
+   },
+   {
+    "id": "problem>R6",
+    "verdict": "sound",
+    "reason": "Lost notes motivate ensuring every phone booking reaches the record.",
+    "quote": "Some notes never make it into the book."
+   },
+   {
+    "id": "problem>R7",
+    "verdict": "sound",
+    "reason": "Rotating staff and weekend volunteers motivate shared access.",
+    "quote": "Two staff members work alternating shifts, and volunteers cover weekends."
+   },
+   {
+    "id": "problem>R7",
+    "verdict": "sound",
+    "reason": "Single front-desk machine motivates the shared-computer requirement.",
+    "quote": "The front desk has one shared computer."
+   },
+   {
+    "id": "R2>D1",
+    "verdict": "sound",
+    "reason": "One reliable record directly justifies a single shared online calendar as the only record.",
+    "quote": "One shared online calendar is the only record of bookings"
+   },
+   {
+    "id": "R6>D1",
+    "verdict": "sound",
+    "reason": "Phone bookings must reach the record, so the calendar must be the sole record.",
+    "quote": "One shared online calendar is the only record of bookings"
+   },
+   {
+    "id": "D1>D1-sketch",
+    "verdict": "sound",
+    "reason": "Sketch shows the desk computer reading and writing the single hosted calendar.",
+    "quote": "reads and writes bookings"
+   },
+   {
+    "id": "D1-sketch>Desk",
+    "verdict": "sound",
+    "reason": "Desk computer node appears in the sketch as drawn.",
+    "quote": "Desk computer [system]"
+   },
+   {
+    "id": "D1-sketch>Calendar",
+    "verdict": "sound",
+    "reason": "Hosted calendar datastore node appears in the sketch as drawn.",
+    "quote": "Hosted booking calendar [datastore]"
+   },
+   {
+    "id": "R4>D2",
+    "verdict": "sound",
+    "reason": "Bookers without smartphones require staff to take phone and walk-in bookings.",
+    "quote": "Bookers without a smartphone must be able to book by phone or in person"
+   },
+   {
+    "id": "R6>D2",
+    "verdict": "sound",
+    "reason": "Entering at the desk while the booker waits prevents notes being lost later.",
+    "quote": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+   },
+   {
+    "id": "R7>D2",
+    "verdict": "sound",
+    "reason": "Shared front-desk computer and rotating staff fit desk entry by staff.",
+    "quote": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+   },
+   {
+    "id": "D2>D2-sketch",
+    "verdict": "sound",
+    "reason": "Sketch shows booker reaching staff who enter the booking at the desk computer.",
+    "quote": "enters the booking"
+   },
+   {
+    "id": "D2-sketch>Desk",
+    "verdict": "sound",
+    "reason": "Desk computer node appears in the sketch as drawn.",
+    "quote": "Desk computer [system]"
+   },
+   {
+    "id": "R1>D3",
+    "verdict": "sound",
+    "reason": "No-double-booking rule is enforced by the calendar refusing a taken slot.",
+    "quote": "The calendar refuses a booking when the room is already taken at that time"
+   },
+   {
+    "id": "D3>D3-sketch",
+    "verdict": "sound",
+    "reason": "Sketch adds the refusal edge back to the desk computer.",
+    "quote": "refuses a taken slot"
+   },
+   {
+    "id": "D3-sketch>Desk",
+    "verdict": "sound",
+    "reason": "Desk computer node appears in the sketch as drawn.",
+    "quote": "Desk computer [system]"
+   },
+   {
+    "id": "D3-sketch>Calendar",
+    "verdict": "sound",
+    "reason": "Hosted calendar datastore node appears in the sketch as drawn.",
+    "quote": "Hosted booking calendar [datastore]"
+   },
+   {
+    "id": "R5>D4",
+    "verdict": "sound",
+    "reason": "Requirement for a receivable confirmation is met by SMS, which suits bookers without smartphones.",
+    "quote": "Bookers get a confirmation by SMS"
+   },
+   {
+    "id": "D4>D4-sketch",
+    "verdict": "sound",
+    "reason": "Sketch shows the calendar triggering the SMS service which texts the booker.",
+    "quote": "sends confirmation"
+   },
+   {
+    "id": "D4-sketch>Calendar",
+    "verdict": "sound",
+    "reason": "Hosted calendar datastore node appears in the sketch as drawn.",
+    "quote": "Hosted booking calendar [datastore]"
+   },
+   {
+    "id": "D4-sketch>SMS",
+    "verdict": "sound",
+    "reason": "SMS service node appears in the sketch as drawn.",
+    "quote": "SMS service [external]"
+   },
+   {
+    "id": "R3>D5",
+    "verdict": "sound",
+    "reason": "Low weekly volume argues against building and running a custom booking system.",
+    "quote": "Use a hosted calendar service instead of building a booking system"
+   },
+   {
+    "id": "R7>D5",
+    "verdict": "weak",
+    "reason": "A shared front-desk computer only implies browser access; it does not by itself require a hosted service over a custom app.",
+    "quote": "Staff and weekend volunteers must be able to use it from one shared computer"
+   },
+   {
+    "id": "D5>D5-sketch",
+    "verdict": "sound",
+    "reason": "Sketch reduces the decision to the hosted calendar datastore node.",
+    "quote": "Hosted booking calendar [datastore]"
+   },
+   {
+    "id": "D5-sketch>Calendar",
+    "verdict": "sound",
+    "reason": "Hosted calendar datastore node appears in the sketch as drawn.",
+    "quote": "Hosted booking calendar [datastore]"
+   }
+  ],
+  "scenario_path": [
+   {
+    "scenarioId": "sc.clash",
+    "decision": "sound",
+    "diagram": "sound",
+    "justification": "sound",
+    "reasons": {
+     "decision": "Picks a single shared record plus a refusal on a taken slot, which is exactly what stops the second save from being kept.",
+     "diagram": "Final diagram keeps the shared calendar datastore and the return edge to the desk that carries the refusal, so the clash path is drawn.",
+     "justification": "One-liner states first save wins, second is refused, and the booker is told the slot is taken."
+    },
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "One shared online calendar is the only record of bookings"
+     },
+     {
+      "source": "answer",
+      "text": "The calendar refuses a booking when the room is already taken at that time"
+     },
+     {
+      "source": "answer",
+      "text": "Both bookings go to the one calendar. It keeps the first and refuses the second, so whoever saves second tells their booker the slot is taken."
+     }
+    ]
+   },
+   {
+    "scenarioId": "sc.no-smartphone",
+    "decision": "sound",
+    "diagram": "sound",
+    "justification": "sound",
+    "reasons": {
+     "decision": "Staff key the phone booking in during the call and confirmation goes out by SMS, which a non-smartphone handset still receives.",
+     "diagram": "Final diagram carries the whole path: caller to staff, staff to desk, desk to calendar, calendar to SMS service, SMS back to the booker.",
+     "justification": "One-liner covers entry during the call and a confirmation channel that any phone can receive."
+    },
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+     },
+     {
+      "source": "answer",
+      "text": "Bookers get a confirmation by SMS"
+     },
+     {
+      "source": "answer",
+      "text": "She phones, staff enter the booking during the call, and the calendar sends an SMS that any phone can receive."
+     }
+    ]
+   },
+   {
+    "scenarioId": "sc.right-size",
+    "decision": "sound",
+    "diagram": "sound",
+    "justification": "sound",
+    "reasons": {
+     "decision": "Hosted calendar with a built-in conflict check matches the volume; no custom server, queue or services are chosen.",
+     "diagram": "Selected boxes are only the desk computer and the hosted calendar datastore, with the refusal edge back to the desk; no server or queue node appears.",
+     "justification": "One-liner ties the hosted service to having no server to run and says 30 bookings a week is within its capacity."
+    },
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "Use a hosted calendar service instead of building a booking system"
+     },
+     {
+      "source": "answer",
+      "text": "The calendar refuses a booking when the room is already taken at that time"
+     },
+     {
+      "source": "answer",
+      "text": "The calendar is a hosted service that already refuses a taken slot, so there is no server to run, and 30 bookings a week is well within what it handles."
+     }
+    ]
+   }
+  ],
+  "scenario_outcome": [
+   {
+    "scenarioId": "sc.clash",
+    "verdict": "handled",
+    "reason": "Single shared calendar plus refusal of taken slots covers both conflict prevention and one source of truth.",
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "Both bookings go to the one calendar. It keeps the first and refuses the second, so whoever saves second tells their booker the slot is taken."
+     },
+     {
+      "source": "doc",
+      "text": "One shared online calendar is the only record of bookings"
+     },
+     {
+      "source": "doc",
+      "text": "The calendar refuses a booking when the room is already taken at that time"
+     }
+    ]
+   },
+   {
+    "scenarioId": "sc.no-smartphone",
+    "verdict": "handled",
+    "reason": "Staff enter phone/walk-in bookings live, and SMS confirmation works on any phone, not app-only.",
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "She phones, staff enter the booking during the call, and the calendar sends an SMS that any phone can receive."
+     },
+     {
+      "source": "doc",
+      "text": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+     },
+     {
+      "source": "doc",
+      "text": "Bookers get a confirmation by SMS"
+     }
+    ]
+   },
+   {
+    "scenarioId": "sc.right-size",
+    "verdict": "handled",
+    "reason": "Hosted calendar with built-in conflict check, no custom server, explicitly matched to 30 bookings a week.",
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "The calendar is a hosted service that already refuses a taken slot, so there is no server to run, and 30 bookings a week is well within what it handles."
+     },
+     {
+      "source": "doc",
+      "text": "Use a hosted calendar service instead of building a booking system"
+     }
+    ]
+   }
+  ],
+  "overall_review": [
+   {
+    "id": "functional-suitability",
+    "verdict": "strong",
+    "summary": "The five decisions between them cover every stated requirement — conflict refusal, one record, non-smartphone entry, confirmation and right-sizing — with nothing extra drawn.",
+    "strengths": [
+     {
+      "point": "The no-overlap rule is enforced by the system rather than left to staff checking by eye.",
+      "refs": [
+       "D3",
+       "R1"
+      ],
+      "quote": "The calendar refuses a booking when the room is already taken at that time"
+     },
+     {
+      "point": "Entering the booking at the desk while the booker waits closes the gap where phone notes never reached the record.",
+      "refs": [
+       "D2",
+       "R6"
+      ],
+      "quote": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "D3 hands the follow-up work to staff but no decision says how a replacement slot is found and offered.",
+      "refs": [
+       "D3"
+      ],
+      "quote": "staff must offer the caller another slot"
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Add a decision covering what happens after a refusal: how the desk sees free slots and offers the caller an alternative.",
+      "refs": [
+       "D3"
+      ],
+      "quote": null
+     },
+     {
+      "point": "State what the confirmation must contain so the booker can check room, date and time against what they asked for.",
+      "refs": [
+       "D4",
+       "R5"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "performance-efficiency",
+    "verdict": "adequate",
+    "summary": "Volume is named as the reason for buying a hosted service, but no capacity figure or time behaviour is stated anywhere.",
+    "strengths": [
+     {
+      "point": "The weekly volume and holiday peak are the stated reason for not building and running a server.",
+      "refs": [
+       "D5",
+       "R3"
+      ],
+      "quote": "Use a hosted calendar service instead of building a booking system"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "Live entry at the desk adds time to every call and no peak figure or entry-time expectation is given to size against.",
+      "refs": [
+       "D2",
+       "R3"
+      ],
+      "quote": "calls take a little longer"
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Write the expected holiday peak into the design and check the hosted service's limits and response behaviour against it.",
+      "refs": [
+       "R3",
+       "D5"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "compatibility",
+    "verdict": "adequate",
+    "summary": "Two outside systems are named — the hosted calendar and an external SMS service — but how they interwork is left assumed.",
+    "strengths": [
+     {
+      "point": "The confirmation reaches the booker through an external SMS service rather than an app the booker may not have.",
+      "refs": [
+       "D4",
+       "SMS"
+      ],
+      "quote": "SMS service [external]"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "No decision says whether the calendar sends the message itself or through an integration, so the interworking is only implied by the edge.",
+      "refs": [
+       "D4",
+       "Calendar"
+      ],
+      "quote": "sends confirmation"
+     },
+     {
+      "point": "The SMS path depends on a usable number for each booker, but nothing says where that number is captured or checked.",
+      "refs": [
+       "D4",
+       "D2"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Decide and record how the calendar triggers the SMS service (built-in feature or integration) and at which point the booker's number is captured.",
+      "refs": [
+       "D4"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "interaction-capability",
+    "verdict": "adequate",
+    "summary": "The booker-facing route works without a smartphone and the system blocks bad entries, but nothing is said about the desk interface or helping the volunteers who use it.",
+    "strengths": [
+     {
+      "point": "Bookers without a smartphone are served through a staffed route instead of being pushed onto an app.",
+      "refs": [
+       "D2",
+       "R4"
+      ],
+      "quote": "Desk staff enter phone and walk-in bookings at the desk computer while the booker waits"
+     },
+     {
+      "point": "The refusal gives staff an immediate error signal instead of relying on memory of what is already booked.",
+      "refs": [
+       "D3"
+      ],
+      "quote": "refuses a taken slot"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "Weekend volunteers are named as users of the shared computer but no decision covers what they see or how they learn the routine.",
+      "refs": [
+       "R7",
+       "D2"
+      ],
+      "quote": null
+     },
+     {
+      "point": "The only thing the booker receives is a text, with no statement of what it must tell them or what to do if it does not arrive.",
+      "refs": [
+       "D4",
+       "R5"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Add a decision on the desk screen and a short briefing so weekend volunteers sharing the computer can use it unaided.",
+      "refs": [
+       "R7"
+      ],
+      "quote": null
+     },
+     {
+      "point": "Specify the content of the confirmation text and what the booker does if it never arrives.",
+      "refs": [
+       "D4",
+       "R5"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "reliability",
+    "verdict": "adequate",
+    "summary": "A single record and a system-enforced conflict check reduce loss and clashes, but the acknowledged dependence on being online has no fallback.",
+    "strengths": [
+     {
+      "point": "One hosted record removes the second, out-of-reach paper copy that was losing bookings.",
+      "refs": [
+       "D1",
+       "R2"
+      ],
+      "quote": "One shared online calendar is the only record of bookings"
+     },
+     {
+      "point": "Conflict checking sits in the calendar, so it does not depend on a staff member remembering the diary.",
+      "refs": [
+       "D3",
+       "R1"
+      ],
+      "quote": "The calendar refuses a booking when the room is already taken at that time"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "The design admits staff must be online but gives no fallback for an outage or unreachable service at the desk.",
+      "refs": [
+       "D1",
+       "D5"
+      ],
+      "quote": "staff need to be online to book"
+     },
+     {
+      "point": "The dependence on the hosted provider is named as a trade-off but no availability expectation or recovery step is set.",
+      "refs": [
+       "D5"
+      ],
+      "quote": "the centre depends on the service and its features"
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Write a decision for what staff do when the calendar cannot be reached, including how those bookings are entered afterwards and how the gap is checked.",
+      "refs": [
+       "D1",
+       "D5"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "security",
+    "verdict": "not_addressed",
+    "summary": "The design says nothing about who may read or change the shared record, or how bookers' details are protected."
+   },
+   {
+    "id": "maintainability",
+    "verdict": "not_addressed",
+    "summary": "Nothing is said about how the design would be changed, analysed or tested."
+   },
+   {
+    "id": "flexibility",
+    "verdict": "adequate",
+    "summary": "Buying a hosted service keeps the centre free of its own server, but growth beyond that service's features is left open.",
+    "strengths": [
+     {
+      "point": "Choosing a hosted service avoids a custom server the centre would have to grow, host and replace itself.",
+      "refs": [
+       "D5",
+       "R3"
+      ],
+      "quote": "Use a hosted calendar service instead of building a booking system"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "The dependence on the service's features is named as a trade-off with no decision about what happens when a need falls outside them.",
+      "refs": [
+       "D5"
+      ],
+      "quote": "the centre depends on the service and its features"
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Record how bookings would be exported if the centre moved service, and check the service covers extra rooms or booking types as the centre grows.",
+      "refs": [
+       "D5"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "safety",
+    "verdict": "not_addressed",
+    "summary": "The design does not discuss harm, hazards, fail-safe behaviour or warnings to the people using it."
+   }
+  ],
+  "suggestions": [
+   {
+    "stage": "rationale",
+    "text": "For R5, quote the exact sentence in the problem statement that says bookers need confirmation back, and paste it into the requirement's quote field, so the check can match it to the passage.",
+    "refs": [
+     "R5",
+     "D4",
+     "kp.bookers"
+    ]
+   }
+  ]
+ }
+}

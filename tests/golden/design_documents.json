@@ -1,0 +1,2432 @@
+{
+  "problem": "# Community Room Booking\n\nEvery booking is written in one paper book. The centre keeps getting double bookings: two groups turn up for the same room.\n\nMany regulars are elderly, and some of them don't have smartphones.\nSome notes never make it into the book. Mei said \"please   write it down\" twice.\n\n- The centre takes about 30 bookings a week.\n- The café on level 2 is run by 陈女士.\n",
+  "samples": [
+    {
+      "name": "sound design",
+      "markdown": "## Requirements\n- **R1** No double bookings — [Problem](#cs \"The centre keeps getting double bookings\")\n- **R2** About 30 bookings a week — [Problem](#cs \"The centre takes about 30 bookings a week.\")\n- **R3** Bookers without a smartphone must be able to book — [Problem](#cs \"some of them don't have smartphones\")\n- **R4** Every phone booking reaches the record — [Problem](#cs \"Some notes never make it into the book.\")\n\n## Decisions\n- **D1** One shared online calendar is the only record\n  - Because: [R1](#R1), [R4](#R4)\n  - Instead of: keep the paper book and add a phone log\n  - Trade-off: staff need to be online to book\n  ```mermaid\n  flowchart TD\n    Calendar[(\"Shared booking calendar [datastore]\")]\n  ```\n- **D2** Staff enter phone bookings while the booker is still there\n  - Because: [R3](#R3), [R4](#R4)\n  - Instead of: let bookers book online themselves\n  - Trade-off: calls take a little longer\n  ```mermaid\n  flowchart TD\n    Resident[\"Resident [person]\"] -->|\"calls or walks in\"| Staff[\"Front-desk staff [person]\"]\n    Staff -->|\"enters booking\"| Desk[\"Desk computer [system]\"]\n    Desk -->|\"saves booking\"| Calendar[(\"Shared booking calendar [datastore]\")]\n  ```\n\n\n## Final diagram\n```mermaid\nflowchart TD\n  Resident[\"Resident [person]\"] -->|\"calls or walks in\"| Staff[\"Front-desk staff [person]\"]\n  Staff -->|\"enters booking\"| Desk[\"Desk computer [system]\"]\n  Desk -->|\"saves booking\"| Calendar[(\"Shared booking calendar [datastore]\")]\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "No double bookings — [Problem](#cs \"The centre keeps getting double bookings\")",
+            "citations": [
+              {
+                "excerpt": "The centre keeps getting double bookings",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R2",
+            "text": "About 30 bookings a week — [Problem](#cs \"The centre takes about 30 bookings a week.\")",
+            "citations": [
+              {
+                "excerpt": "The centre takes about 30 bookings a week.",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R3",
+            "text": "Bookers without a smartphone must be able to book — [Problem](#cs \"some of them don't have smartphones\")",
+            "citations": [
+              {
+                "excerpt": "some of them don't have smartphones",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R4",
+            "text": "Every phone booking reaches the record — [Problem](#cs \"Some notes never make it into the book.\")",
+            "citations": [
+              {
+                "excerpt": "Some notes never make it into the book.",
+                "valid": true
+              }
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "One shared online calendar is the only record Because: [R1](#R1), [R4](#R4) Instead of: keep the paper book and add a phone log Trade-off: staff need to be online to book",
+            "title": "One shared online calendar is the only record",
+            "because": [
+              "R1",
+              "R4"
+            ],
+            "instead_of": "keep the paper book and add a phone log",
+            "trade_off": "staff need to be online to book",
+            "sketch_code": "flowchart TD\n  Calendar[(\"Shared booking calendar [datastore]\")]",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Calendar",
+                  "label": "Shared booking calendar [datastore]",
+                  "type": "datastore"
+                }
+              ],
+              "edges": [],
+              "parse_error": null
+            }
+          },
+          {
+            "id": "D2",
+            "text": "Staff enter phone bookings while the booker is still there Because: [R3](#R3), [R4](#R4) Instead of: let bookers book online themselves Trade-off: calls take a little longer",
+            "title": "Staff enter phone bookings while the booker is still there",
+            "because": [
+              "R3",
+              "R4"
+            ],
+            "instead_of": "let bookers book online themselves",
+            "trade_off": "calls take a little longer",
+            "sketch_code": "flowchart TD\n  Resident[\"Resident [person]\"] -->|\"calls or walks in\"| Staff[\"Front-desk staff [person]\"]\n  Staff -->|\"enters booking\"| Desk[\"Desk computer [system]\"]\n  Desk -->|\"saves booking\"| Calendar[(\"Shared booking calendar [datastore]\")]",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Resident",
+                  "label": "Resident [person]",
+                  "type": "person"
+                },
+                {
+                  "id": "Staff",
+                  "label": "Front-desk staff [person]",
+                  "type": "person"
+                },
+                {
+                  "id": "Desk",
+                  "label": "Desk computer [system]",
+                  "type": "system"
+                },
+                {
+                  "id": "Calendar",
+                  "label": "Shared booking calendar [datastore]",
+                  "type": "datastore"
+                }
+              ],
+              "edges": [
+                {
+                  "source": "Resident",
+                  "target": "Staff",
+                  "label": "calls or walks in"
+                },
+                {
+                  "source": "Staff",
+                  "target": "Desk",
+                  "label": "enters booking"
+                },
+                {
+                  "source": "Desk",
+                  "target": "Calendar",
+                  "label": "saves booking"
+                }
+              ],
+              "parse_error": null
+            }
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "Resident",
+              "label": "Resident [person]",
+              "type": "person"
+            },
+            {
+              "id": "Staff",
+              "label": "Front-desk staff [person]",
+              "type": "person"
+            },
+            {
+              "id": "Desk",
+              "label": "Desk computer [system]",
+              "type": "system"
+            },
+            {
+              "id": "Calendar",
+              "label": "Shared booking calendar [datastore]",
+              "type": "datastore"
+            }
+          ],
+          "edges": [
+            {
+              "source": "Resident",
+              "target": "Staff",
+              "label": "calls or walks in"
+            },
+            {
+              "source": "Staff",
+              "target": "Desk",
+              "label": "enters booking"
+            },
+            {
+              "source": "Desk",
+              "target": "Calendar",
+              "label": "saves booking"
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "older one-line decisions",
+      "markdown": "## Requirements\n- **R1** No double bookings — [Problem](#cs \"double bookings\")\n- **R2** Small volume\n\n## Decisions\n- **D1** One shared calendar — because [R1](#R1), [R2](#R2). Trade-off: staff need to be online.\n  ```mermaid\n  flowchart TD\n    Resident[\"Resident (actor)\"] --> Calendar[(\"Shared calendar\")]\n  ```\n- **D2** Use a hosted calendar — BECAUSE [R2](#R2). Instead of: a custom app. Tradeoff: fewer features.\n- **D3** Text people — because it is cheap. Trade-off: .\n\n\n## Final diagram\n```mermaid\nflowchart TD\n  Resident[\"Resident (actor)\"] --> Calendar[(\"Shared calendar\")]\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "No double bookings — [Problem](#cs \"double bookings\")",
+            "citations": [
+              {
+                "excerpt": "double bookings",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R2",
+            "text": "Small volume",
+            "citations": []
+          }
+        ],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "One shared calendar — because [R1](#R1), [R2](#R2). Trade-off: staff need to be online.",
+            "title": "One shared calendar",
+            "because": [
+              "R1",
+              "R2"
+            ],
+            "instead_of": null,
+            "trade_off": "staff need to be online",
+            "sketch_code": "flowchart TD\n  Resident[\"Resident (actor)\"] --> Calendar[(\"Shared calendar\")]",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Resident",
+                  "label": "Resident (actor)",
+                  "type": "person"
+                },
+                {
+                  "id": "Calendar",
+                  "label": "Shared calendar",
+                  "type": "datastore"
+                }
+              ],
+              "edges": [
+                {
+                  "source": "Resident",
+                  "target": "Calendar",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          },
+          {
+            "id": "D2",
+            "text": "Use a hosted calendar — BECAUSE [R2](#R2). Instead of: a custom app. Tradeoff: fewer features.",
+            "title": "Use a hosted calendar",
+            "because": [
+              "R2"
+            ],
+            "instead_of": "a custom app",
+            "trade_off": "fewer features",
+            "sketch_code": null,
+            "sketch": null
+          },
+          {
+            "id": "D3",
+            "text": "Text people — because it is cheap. Trade-off: .",
+            "title": "Text people",
+            "because": [],
+            "instead_of": null,
+            "trade_off": "",
+            "sketch_code": null,
+            "sketch": null
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "Resident",
+              "label": "Resident (actor)",
+              "type": "person"
+            },
+            {
+              "id": "Calendar",
+              "label": "Shared calendar",
+              "type": "datastore"
+            }
+          ],
+          "edges": [
+            {
+              "source": "Resident",
+              "target": "Calendar",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "empty document",
+      "markdown": "",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "untouched template",
+      "markdown": "## Requirements\n- **R1**\n\n## Decisions\n- **D1**\n  - Because: [R1](#R1)\n  - Instead of:\n  - Trade-off:\n  ```mermaid\n  flowchart TD\n  ```\n\n## Final diagram\n```mermaid\nflowchart TD\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "",
+            "citations": []
+          }
+        ],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "Because: [R1](#R1) Instead of: Trade-off:",
+            "title": "",
+            "because": [
+              "R1"
+            ],
+            "instead_of": null,
+            "trade_off": "",
+            "sketch_code": "flowchart TD",
+            "sketch": {
+              "nodes": [],
+              "edges": [],
+              "parse_error": null
+            }
+          }
+        ],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "citations of every kind",
+      "markdown": "- **R1** Exact — [Problem](#cs \"Every booking is written in one paper book.\")\n- **R2** Case and spacing differ — [Problem](#cs \"MANY   regulars are ELDERLY\")\n- **R3** Across a line break — [Problem](#cs \"smartphones. Some notes\")\n- **R4** Invented — [Problem](#cs \"we are fully booked every day\")\n- **R5** Empty — [Problem](#cs \"\") and blank [Problem](#cs \"   \")\n- **R6** Two — [A](#cs \"double bookings\") and [B](#cs \"nope\")\n- **R7** Escaped — [Problem](#cs \"Mei said \\\"please write it down\\\" twice\")\n- **R8** Curly quotes — [Problem](#cs \"some of them don’t have smartphones\")\n- **R9** Unquoted [Problem](#cs) and other link [Site](https://example.com \"double bookings\")\n- **R10** Names — [Problem](#cs \"The café on level 2 is run by 陈女士.\")\n- **R11** Chat link [Chat #2](#chat-msg-2 \"double bookings\")\n\n## Final diagram\n```mermaid\nflowchart TD\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Exact — [Problem](#cs \"Every booking is written in one paper book.\")",
+            "citations": [
+              {
+                "excerpt": "Every booking is written in one paper book.",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R2",
+            "text": "Case and spacing differ — [Problem](#cs \"MANY   regulars are ELDERLY\")",
+            "citations": [
+              {
+                "excerpt": "MANY   regulars are ELDERLY",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R3",
+            "text": "Across a line break — [Problem](#cs \"smartphones. Some notes\")",
+            "citations": [
+              {
+                "excerpt": "smartphones. Some notes",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R4",
+            "text": "Invented — [Problem](#cs \"we are fully booked every day\")",
+            "citations": [
+              {
+                "excerpt": "we are fully booked every day",
+                "valid": false
+              }
+            ]
+          },
+          {
+            "id": "R5",
+            "text": "Empty — [Problem](#cs \"\") and blank [Problem](#cs \"   \")",
+            "citations": [
+              {
+                "excerpt": "",
+                "valid": false
+              },
+              {
+                "excerpt": "   ",
+                "valid": false
+              }
+            ]
+          },
+          {
+            "id": "R6",
+            "text": "Two — [A](#cs \"double bookings\") and [B](#cs \"nope\")",
+            "citations": [
+              {
+                "excerpt": "double bookings",
+                "valid": true
+              },
+              {
+                "excerpt": "nope",
+                "valid": false
+              }
+            ]
+          },
+          {
+            "id": "R7",
+            "text": "Escaped — [Problem](#cs \"Mei said \\\"please write it down\\\" twice\")",
+            "citations": [
+              {
+                "excerpt": "Mei said \"please write it down\" twice",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R8",
+            "text": "Curly quotes — [Problem](#cs \"some of them don’t have smartphones\")",
+            "citations": [
+              {
+                "excerpt": "some of them don’t have smartphones",
+                "valid": false
+              }
+            ]
+          },
+          {
+            "id": "R9",
+            "text": "Unquoted [Problem](#cs) and other link [Site](https://example.com \"double bookings\")",
+            "citations": []
+          },
+          {
+            "id": "R10",
+            "text": "Names — [Problem](#cs \"The café on level 2 is run by 陈女士.\")",
+            "citations": [
+              {
+                "excerpt": "The café on level 2 is run by 陈女士.",
+                "valid": true
+              }
+            ]
+          },
+          {
+            "id": "R11",
+            "text": "Chat link [Chat #2](#chat-msg-2 \"double bookings\")",
+            "citations": []
+          }
+        ],
+        "decisions": [],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "other bullets, numbering and wrapped text",
+      "markdown": "# Title\n* **R1** star bullet\n+ **R2** plus bullet\n  continues here\n\tand with a tab\n  1. numbered sub item\n  * starred sub item\n- **R3**no space after\n-  **R4** two spaces before\n- not an item\n  belongs to nothing\n- **R5** ends at a paragraph\nA paragraph.\n  indented but detached\n- **r6** lower case is not an item\n- **A1** unknown kind\n1. **R7** numbered is not an item\n- **R8** ends at a heading\n### Sub heading\n  detached again\n- **R8** repeated id\n\n## Final diagram\n```mermaid\nflowchart TD\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "star bullet",
+            "citations": []
+          },
+          {
+            "id": "R2",
+            "text": "plus bullet continues here and with a tab numbered sub item starred sub item",
+            "citations": []
+          },
+          {
+            "id": "R3",
+            "text": "no space after",
+            "citations": []
+          },
+          {
+            "id": "R4",
+            "text": "two spaces before",
+            "citations": []
+          },
+          {
+            "id": "R5",
+            "text": "ends at a paragraph",
+            "citations": []
+          },
+          {
+            "id": "R8",
+            "text": "ends at a heading",
+            "citations": []
+          },
+          {
+            "id": "R8",
+            "text": "repeated id",
+            "citations": []
+          }
+        ],
+        "decisions": [],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "labelled fields in odd forms",
+      "markdown": "- **D1** Any order\n  - TRADE-OFF: cost: and more\n  - because : [R2](#R2), [R1](#R1), [R2](#R2)\n  - Instead  of: double space\n  - Instead of: first\n  - Instead of: second is ignored\n- **D2** Tradeoff spelling\n  1. tradeoff: numbered field\n- **D3** Because without links\n  - Because: the centre is busy\n- **D4** Link outside the field [R9](#R9)\n  - Trade-off: none\n- **D5** Empty fields\n  - Because:\n  - Instead of:\n  - Trade-off:\n- **D6** no fields at all, mentions R1\n\n## Final diagram\n```mermaid\nflowchart TD\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "Any order TRADE-OFF: cost: and more because : [R2](#R2), [R1](#R1), [R2](#R2) Instead  of: double space Instead of: first Instead of: second is ignored",
+            "title": "Any order",
+            "because": [
+              "R2",
+              "R1"
+            ],
+            "instead_of": "first",
+            "trade_off": "cost: and more",
+            "sketch_code": null,
+            "sketch": null
+          },
+          {
+            "id": "D2",
+            "text": "Tradeoff spelling tradeoff: numbered field",
+            "title": "Tradeoff spelling",
+            "because": [],
+            "instead_of": null,
+            "trade_off": "numbered field",
+            "sketch_code": null,
+            "sketch": null
+          },
+          {
+            "id": "D3",
+            "text": "Because without links Because: the centre is busy",
+            "title": "Because without links",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": null,
+            "sketch": null
+          },
+          {
+            "id": "D4",
+            "text": "Link outside the field [R9](#R9) Trade-off: none",
+            "title": "Link outside the field [R9](#R9)",
+            "because": [],
+            "instead_of": null,
+            "trade_off": "none",
+            "sketch_code": null,
+            "sketch": null
+          },
+          {
+            "id": "D5",
+            "text": "Empty fields Because: Instead of: Trade-off:",
+            "title": "Empty fields",
+            "because": [],
+            "instead_of": null,
+            "trade_off": "",
+            "sketch_code": null,
+            "sketch": null
+          },
+          {
+            "id": "D6",
+            "text": "no fields at all, mentions R1",
+            "title": "no fields at all, mentions R1",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": null,
+            "sketch": null
+          }
+        ],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "unclosed code block hides what follows",
+      "markdown": "- **R1** seen\n- **D1** One calendar — because [R1](#R1)\n  ```mermaid\n  flowchart LR\n    Desk --> Calendar\n\n- **R2** hidden\n\n## Final diagram\n```mermaid\nflowchart LR\n  Desk --> Calendar\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "seen",
+            "citations": []
+          }
+        ],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "One calendar — because [R1](#R1)",
+            "title": "One calendar",
+            "because": [
+              "R1"
+            ],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart LR\n  Desk --> Calendar\n\n- **R2** hidden\n\n## Final diagram\n```mermaid\nflowchart LR\nDesk --> Calendar",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Desk",
+                  "label": "Desk",
+                  "type": null
+                },
+                {
+                  "id": "Calendar",
+                  "label": "Calendar",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "Desk",
+                  "target": "Calendar",
+                  "label": null
+                }
+              ],
+              "parse_error": "Line 4: couldn't read \"- **R2** hidden\"."
+            }
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "Desk",
+              "label": "Desk",
+              "type": null
+            },
+            {
+              "id": "Calendar",
+              "label": "Calendar",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "Desk",
+              "target": "Calendar",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "Desk",
+            "Calendar"
+          ],
+          "unexplained_edges": [
+            [
+              "Desk",
+              "Calendar"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "code blocks that are not the sketch",
+      "markdown": "## Decisions\n- **D1** A choice\n  ```json\n  {\"a\": 1}\n  ```\n  ```Mermaid\n  flowchart TD\n      Deep --> Nested\n  \n  ```\n  ```mermaid\n  flowchart TD\n    Second --> Ignored\n  ```\n- **R1** a requirement\n  ```mermaid\n  flowchart TD\n    Not --> Used\n  ```\n\n## Final diagram\n```mermaid\nflowchart TD\n  Deep --> Nested\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "a requirement",
+            "citations": []
+          }
+        ],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "A choice",
+            "title": "A choice",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n    Deep --> Nested\n",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Deep",
+                  "label": "Deep",
+                  "type": null
+                },
+                {
+                  "id": "Nested",
+                  "label": "Nested",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "Deep",
+                  "target": "Nested",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "Deep",
+              "label": "Deep",
+              "type": null
+            },
+            {
+              "id": "Nested",
+              "label": "Nested",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "Deep",
+              "target": "Nested",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "sketch with tabs and uneven indents",
+      "markdown": "## Decisions\n- **D1** A choice\n\t```mermaid\n\tflowchart TD\n  A --> B\n\t\tB --> C\n\t```\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B\nB --> C\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "A choice",
+            "title": "A choice",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\nA --> B\n\tB --> C",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "A",
+                  "label": "A",
+                  "type": null
+                },
+                {
+                  "id": "B",
+                  "label": "B",
+                  "type": null
+                },
+                {
+                  "id": "C",
+                  "label": "C",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "A",
+                  "target": "B",
+                  "label": null
+                },
+                {
+                  "source": "B",
+                  "target": "C",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            },
+            {
+              "id": "C",
+              "label": "C",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            },
+            {
+              "source": "B",
+              "target": "C",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "sketch with a broken line",
+      "markdown": "## Decisions\n- **D1** A choice\n  ```mermaid\n  flowchart TD\n    A --> B\n    B -->\n    C --> D\n  ```\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "A choice",
+            "title": "A choice",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  A --> B\n  B -->\n  C --> D",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "A",
+                  "label": "A",
+                  "type": null
+                },
+                {
+                  "id": "B",
+                  "label": "B",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "A",
+                  "target": "B",
+                  "label": null
+                }
+              ],
+              "parse_error": "Line 3: a connection needs a box at both ends."
+            }
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "A",
+            "B"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "every box shape",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\na[Square]\nb(Round)\nc{Choice}\nd((Circle))\ne(((Double)))\nf([Stadium])\ng[[Sub]]\nh[(Store)]\ni[/Lean/]\nj[\\Back\\]\nk{{Hex}}\nl>Flag]\nm[\"Quoted ] bracket\"  ]\nn[]\no[\"\"]\np:::big\nq[Styled]:::big-1\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "a",
+              "label": "Square",
+              "type": null
+            },
+            {
+              "id": "b",
+              "label": "Round",
+              "type": null
+            },
+            {
+              "id": "c",
+              "label": "Choice",
+              "type": null
+            },
+            {
+              "id": "d",
+              "label": "Circle",
+              "type": null
+            },
+            {
+              "id": "e",
+              "label": "Double",
+              "type": null
+            },
+            {
+              "id": "f",
+              "label": "Stadium",
+              "type": null
+            },
+            {
+              "id": "g",
+              "label": "Sub",
+              "type": null
+            },
+            {
+              "id": "h",
+              "label": "Store",
+              "type": "datastore"
+            },
+            {
+              "id": "i",
+              "label": "Lean",
+              "type": null
+            },
+            {
+              "id": "j",
+              "label": "Back",
+              "type": null
+            },
+            {
+              "id": "k",
+              "label": "Hex",
+              "type": null
+            },
+            {
+              "id": "l",
+              "label": "Flag",
+              "type": null
+            },
+            {
+              "id": "m",
+              "label": "Quoted ] bracket",
+              "type": null
+            },
+            {
+              "id": "n",
+              "label": "",
+              "type": null
+            },
+            {
+              "id": "o",
+              "label": "",
+              "type": null
+            },
+            {
+              "id": "p",
+              "label": "p",
+              "type": null
+            },
+            {
+              "id": "q",
+              "label": "Styled",
+              "type": null
+            }
+          ],
+          "edges": [],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q"
+          ],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "every arrow",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\na --> b\nb ---> c\nc --- d\nd ==> e\ne === f\nf -.-> g\ng -.- h\nh --o i\ni --x j\nj <--> k\na -- text --> b\na -- \"quoted text\" --> c\na == thick ==> d\na -. dotted .-> e\na -->|piped| f\na -->|\"quoted pipe\"| g\na -->| | h\na-->b-->c\na & b --> c & d\na--text-->b2\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "a",
+              "label": "a",
+              "type": null
+            },
+            {
+              "id": "b",
+              "label": "b",
+              "type": null
+            },
+            {
+              "id": "c",
+              "label": "c",
+              "type": null
+            },
+            {
+              "id": "d",
+              "label": "d",
+              "type": null
+            },
+            {
+              "id": "e",
+              "label": "e",
+              "type": null
+            },
+            {
+              "id": "f",
+              "label": "f",
+              "type": null
+            },
+            {
+              "id": "g",
+              "label": "g",
+              "type": null
+            },
+            {
+              "id": "h",
+              "label": "h",
+              "type": null
+            },
+            {
+              "id": "i",
+              "label": "i",
+              "type": null
+            },
+            {
+              "id": "j",
+              "label": "j",
+              "type": null
+            },
+            {
+              "id": "k",
+              "label": "k",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "a",
+              "target": "b",
+              "label": null
+            },
+            {
+              "source": "b",
+              "target": "c",
+              "label": null
+            },
+            {
+              "source": "c",
+              "target": "d",
+              "label": null
+            },
+            {
+              "source": "d",
+              "target": "e",
+              "label": null
+            },
+            {
+              "source": "e",
+              "target": "f",
+              "label": null
+            },
+            {
+              "source": "f",
+              "target": "g",
+              "label": null
+            },
+            {
+              "source": "g",
+              "target": "h",
+              "label": null
+            },
+            {
+              "source": "h",
+              "target": "i",
+              "label": null
+            },
+            {
+              "source": "i",
+              "target": "j",
+              "label": null
+            },
+            {
+              "source": "j",
+              "target": "k",
+              "label": null
+            },
+            {
+              "source": "a",
+              "target": "b",
+              "label": "text"
+            },
+            {
+              "source": "a",
+              "target": "c",
+              "label": "quoted text"
+            },
+            {
+              "source": "a",
+              "target": "d",
+              "label": "thick"
+            },
+            {
+              "source": "a",
+              "target": "e",
+              "label": "dotted"
+            },
+            {
+              "source": "a",
+              "target": "f",
+              "label": "piped"
+            },
+            {
+              "source": "a",
+              "target": "g",
+              "label": "quoted pipe"
+            },
+            {
+              "source": "a",
+              "target": "h",
+              "label": null
+            },
+            {
+              "source": "a",
+              "target": "b",
+              "label": null
+            },
+            {
+              "source": "b",
+              "target": "c",
+              "label": null
+            },
+            {
+              "source": "a",
+              "target": "c",
+              "label": null
+            },
+            {
+              "source": "a",
+              "target": "d",
+              "label": null
+            },
+            {
+              "source": "b",
+              "target": "c",
+              "label": null
+            },
+            {
+              "source": "b",
+              "target": "d",
+              "label": null
+            }
+          ],
+          "parse_error": "Line 21: couldn't read \"--text-->b2\"."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "node types",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\na[\"User\"]\nb[\"User [person]\"]\nc[\"API [System]\"]\nd[(\"DB [external]\")]\ne[(\"DB\")]\nf[\"Clerk (actor)\"]\ng[\"Clerk (Actor) [system]\"]\nh[\"Box [unknown]\"]\ni[\"[container] first\"]\nj[\"Spaced [container]  \"]\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "a",
+              "label": "User",
+              "type": null
+            },
+            {
+              "id": "b",
+              "label": "User [person]",
+              "type": "person"
+            },
+            {
+              "id": "c",
+              "label": "API [System]",
+              "type": "system"
+            },
+            {
+              "id": "d",
+              "label": "DB [external]",
+              "type": "external"
+            },
+            {
+              "id": "e",
+              "label": "DB",
+              "type": "datastore"
+            },
+            {
+              "id": "f",
+              "label": "Clerk (actor)",
+              "type": "person"
+            },
+            {
+              "id": "g",
+              "label": "Clerk (Actor) [system]",
+              "type": "system"
+            },
+            {
+              "id": "h",
+              "label": "Box [unknown]",
+              "type": null
+            },
+            {
+              "id": "i",
+              "label": "[container] first",
+              "type": null
+            },
+            {
+              "id": "j",
+              "label": "Spaced [container]",
+              "type": "container"
+            }
+          ],
+          "edges": [],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "g",
+            "h",
+            "i",
+            "j"
+          ],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "comments, separators and ignored statements",
+      "markdown": "\n\n## Final diagram\n```mermaid\n\n%% before the header\ngraph LR;\n  A --> B; B --> C;\n  C[\"50%% off; really\"] --> D %% trailing\nsubgraph one\n  direction TB\n  E --> F\nend\nclassDef big fill:#fff\nclass A big\nstyle A fill:#fff\nlinkStyle 0 stroke:#000\nclick A href\naccTitle: x\nendpoint --> A\n  ;;\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            },
+            {
+              "id": "C",
+              "label": "50%% off; really",
+              "type": null
+            },
+            {
+              "id": "D",
+              "label": "D",
+              "type": null
+            },
+            {
+              "id": "E",
+              "label": "E",
+              "type": null
+            },
+            {
+              "id": "F",
+              "label": "F",
+              "type": null
+            },
+            {
+              "id": "endpoint",
+              "label": "endpoint",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            },
+            {
+              "source": "B",
+              "target": "C",
+              "label": null
+            },
+            {
+              "source": "C",
+              "target": "D",
+              "label": null
+            },
+            {
+              "source": "E",
+              "target": "F",
+              "label": null
+            },
+            {
+              "source": "endpoint",
+              "target": "A",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "endpoint"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "E",
+              "F"
+            ],
+            [
+              "endpoint",
+              "A"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "a later label wins and keeps its place",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B\nA[\"Alpha [system]\"]\nA\nA[\"Again\"]\nB --> B\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "Again",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            },
+            {
+              "source": "B",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "A",
+            "B"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "not a flowchart",
+      "markdown": "\n\n## Final diagram\n```mermaid\nsequenceDiagram\n  A->>B: hi\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": "A diagram must start with \"flowchart TD\" (or another flowchart direction)."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "header in other forms",
+      "markdown": "\n\n## Final diagram\n```mermaid\nFLOWCHART\n  A --> B\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "A",
+            "B"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "header with text after it",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD A --> B\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": "A diagram must start with \"flowchart TD\" (or another flowchart direction)."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "box never closed",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B\nC[open\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": "Line 3: the box \"C\" is not closed with ]."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "quote never closed",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\nA[\"open\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": "Line 2: the label of \"A\" has no closing quote."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "quoted box never closed",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\nA[\"label\" x]\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": "Line 2: the box \"A\" is not closed with ]."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "unreadable statement",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B\n- what\nC --> D\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": "Line 3: couldn't read \"- what\"."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "unreadable text after a box",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B extra\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": "Line 2: couldn't read \"extra\"."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "type tag in an unquoted box",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\na[User [person]]\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "a",
+              "label": "User [person",
+              "type": null
+            }
+          ],
+          "edges": [],
+          "parse_error": "Line 2: couldn't read \"]\"."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "box names outside ASCII",
+      "markdown": "\n\n## Final diagram\n```mermaid\nflowchart TD\nCafé[\"Café\"]\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "Caf",
+              "label": "Caf",
+              "type": null
+            }
+          ],
+          "edges": [],
+          "parse_error": "Line 2: couldn't read \"é[\"Café\"]\"."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "labels outside ASCII",
+      "markdown": "- **R1** 陈女士 needs a café 😀 record\n\n## Final diagram\n```mermaid\nflowchart TD\nA[\"陈女士 😀 [person]\"] -->|\"téléphone\"| B[\"Café\"]\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "陈女士 needs a café 😀 record",
+            "citations": []
+          }
+        ],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "陈女士 😀 [person]",
+              "type": "person"
+            },
+            {
+              "id": "B",
+              "label": "Café",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": "téléphone"
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "B"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "sketches that disagree with the final diagram",
+      "markdown": "- **D1** In both\n  ```mermaid\n  flowchart TD\n    Staff[\"Staff [person]\"] --> Desk\n  ```\n- **D2** Box missing from the final\n  ```mermaid\n  flowchart TD\n    Desk --> Queue\n    Desk --> Queue\n  ```\n- **D3** Arrow reversed\n  ```mermaid\n  flowchart TD\n    Calendar --> Desk\n  ```\n- **D4** Broken sketch is not compared\n  ```mermaid\n  flowchart TD\n    Printer -->\n  ```\n- **D5** No sketch\n\n## Final diagram\n```mermaid\nflowchart TD\nStaff[\"Staff [person]\"] --> Desk\nDesk --> Calendar\nCalendar --> Printer\nCalendar --> Printer\nAuditor[\"Auditor [person]\"] --> Printer\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "In both",
+            "title": "In both",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  Staff[\"Staff [person]\"] --> Desk",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Staff",
+                  "label": "Staff [person]",
+                  "type": "person"
+                },
+                {
+                  "id": "Desk",
+                  "label": "Desk",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "Staff",
+                  "target": "Desk",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          },
+          {
+            "id": "D2",
+            "text": "Box missing from the final",
+            "title": "Box missing from the final",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  Desk --> Queue\n  Desk --> Queue",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Desk",
+                  "label": "Desk",
+                  "type": null
+                },
+                {
+                  "id": "Queue",
+                  "label": "Queue",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "Desk",
+                  "target": "Queue",
+                  "label": null
+                },
+                {
+                  "source": "Desk",
+                  "target": "Queue",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          },
+          {
+            "id": "D3",
+            "text": "Arrow reversed",
+            "title": "Arrow reversed",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  Calendar --> Desk",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Calendar",
+                  "label": "Calendar",
+                  "type": null
+                },
+                {
+                  "id": "Desk",
+                  "label": "Desk",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "Calendar",
+                  "target": "Desk",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          },
+          {
+            "id": "D4",
+            "text": "Broken sketch is not compared",
+            "title": "Broken sketch is not compared",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  Printer -->",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "Printer",
+                  "label": "Printer",
+                  "type": null
+                }
+              ],
+              "edges": [],
+              "parse_error": "Line 2: a connection needs a box at both ends."
+            }
+          },
+          {
+            "id": "D5",
+            "text": "No sketch",
+            "title": "No sketch",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": null,
+            "sketch": null
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "Staff",
+              "label": "Staff [person]",
+              "type": "person"
+            },
+            {
+              "id": "Desk",
+              "label": "Desk",
+              "type": null
+            },
+            {
+              "id": "Calendar",
+              "label": "Calendar",
+              "type": null
+            },
+            {
+              "id": "Printer",
+              "label": "Printer",
+              "type": null
+            },
+            {
+              "id": "Auditor",
+              "label": "Auditor [person]",
+              "type": "person"
+            }
+          ],
+          "edges": [
+            {
+              "source": "Staff",
+              "target": "Desk",
+              "label": null
+            },
+            {
+              "source": "Desk",
+              "target": "Calendar",
+              "label": null
+            },
+            {
+              "source": "Calendar",
+              "target": "Printer",
+              "label": null
+            },
+            {
+              "source": "Calendar",
+              "target": "Printer",
+              "label": null
+            },
+            {
+              "source": "Auditor",
+              "target": "Printer",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [
+            "D2",
+            "D3"
+          ],
+          "unjustified_nodes": [
+            "Printer"
+          ],
+          "unexplained_edges": [
+            [
+              "Desk",
+              "Calendar"
+            ],
+            [
+              "Calendar",
+              "Printer"
+            ],
+            [
+              "Auditor",
+              "Printer"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "two decisions with the same number",
+      "markdown": "- **D1** Fits\n  ```mermaid\n  flowchart TD\n    A --> B\n  ```\n- **D1** Does not\n  ```mermaid\n  flowchart TD\n    B --> C\n  ```\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "Fits",
+            "title": "Fits",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  A --> B",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "A",
+                  "label": "A",
+                  "type": null
+                },
+                {
+                  "id": "B",
+                  "label": "B",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "A",
+                  "target": "B",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          },
+          {
+            "id": "D1",
+            "text": "Does not",
+            "title": "Does not",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  B --> C",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "B",
+                  "label": "B",
+                  "type": null
+                },
+                {
+                  "id": "C",
+                  "label": "C",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "B",
+                  "target": "C",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [
+            "D1",
+            "D1"
+          ],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "broken final diagram is not compared",
+      "markdown": "## Decisions\n- **D1** A choice\n  ```mermaid\n  flowchart TD\n    A --> B\n  ```\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B\nB -->\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "A choice",
+            "title": "A choice",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  A --> B",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "A",
+                  "label": "A",
+                  "type": null
+                },
+                {
+                  "id": "B",
+                  "label": "B",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "A",
+                  "target": "B",
+                  "label": null
+                }
+              ],
+              "parse_error": null
+            }
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": "Line 3: a connection needs a box at both ends."
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "final heading without a block",
+      "markdown": "- **R1** x\n\n##   FINAL diagram  \nComing soon\n### Notes\n```mermaid\nflowchart TD\n  A --> B\n```",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "x",
+            "citations": []
+          }
+        ],
+        "decisions": [],
+        "final": {
+          "nodes": [],
+          "edges": [],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [],
+          "unexplained_edges": []
+        }
+      }
+    },
+    {
+      "name": "final block is not the first one under its heading",
+      "markdown": "## Final diagram\n```json\n{}\n```\n  ``` MERMAID\n  flowchart TD\n A --> B\n  ```\n\n## Final diagram\n```mermaid\nflowchart TD\n  Z\n```",
+      "expected": {
+        "requirements": [],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "A",
+            "B"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "final block never closed",
+      "markdown": "- **R1** x\n\n## Final diagram\n```mermaid\nflowchart TD\n  A --> B\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "x",
+            "citations": []
+          }
+        ],
+        "decisions": [],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "A",
+            "B"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "sketch never closed before the final diagram",
+      "markdown": "## Decisions\n- **D1** A choice\n  ```mermaid\n  flowchart TD\n    A --> B\n\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B\n```\n",
+      "expected": {
+        "requirements": [],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "A choice",
+            "title": "A choice",
+            "because": [],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": "flowchart TD\n  A --> B\n\n\n## Final diagram\n```mermaid\nflowchart TD\nA --> B",
+            "sketch": {
+              "nodes": [
+                {
+                  "id": "A",
+                  "label": "A",
+                  "type": null
+                },
+                {
+                  "id": "B",
+                  "label": "B",
+                  "type": null
+                }
+              ],
+              "edges": [
+                {
+                  "source": "A",
+                  "target": "B",
+                  "label": null
+                }
+              ],
+              "parse_error": "Line 5: couldn't read \"## Final diagram\"."
+            }
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "A",
+            "B"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "no-break spaces",
+      "markdown": "- **R1** Text \n- **D1** A choice\n  - Because: [R1](#R1)\n\n## Final diagram\n```mermaid\nflowchart TD\n  A --> B\n```\n",
+      "expected": {
+        "requirements": [
+          {
+            "id": "R1",
+            "text": "Text",
+            "citations": []
+          }
+        ],
+        "decisions": [
+          {
+            "id": "D1",
+            "text": "A choice Because: [R1](#R1)",
+            "title": "A choice",
+            "because": [
+              "R1"
+            ],
+            "instead_of": null,
+            "trade_off": null,
+            "sketch_code": null,
+            "sketch": null
+          }
+        ],
+        "final": {
+          "nodes": [
+            {
+              "id": "A",
+              "label": "A",
+              "type": null
+            },
+            {
+              "id": "B",
+              "label": "B",
+              "type": null
+            }
+          ],
+          "edges": [
+            {
+              "source": "A",
+              "target": "B",
+              "label": null
+            }
+          ],
+          "parse_error": null
+        },
+        "consistency": {
+          "inconsistent_decisions": [],
+          "unjustified_nodes": [
+            "A",
+            "B"
+          ],
+          "unexplained_edges": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "scenarioId": "sc.clash",
+    "decisionIds": [
+      "D1",
+      "D3"
+    ],
+    "nodeIds": [
+      "Calendar",
+      "Desk"
+    ],
+    "explanation": "Both bookings go to the one calendar. It keeps the first and refuses the second, so whoever saves second tells their booker the slot is taken.",
+    "notHandled": false
+  },
+  {
+    "scenarioId": "sc.no-smartphone",
+    "decisionIds": [
+      "D2",
+      "D4"
+    ],
+    "nodeIds": [
+      "Booker",
+      "Staff",
+      "Desk",
+      "Calendar",
+      "SMS"
+    ],
+    "explanation": "She phones, staff enter the booking during the call, and the calendar sends an SMS that any phone can receive.",
+    "notHandled": false
+  },
+  {
+    "scenarioId": "sc.right-size",
+    "decisionIds": [
+      "D3",
+      "D5"
+    ],
+    "nodeIds": [
+      "Desk",
+      "Calendar"
+    ],
+    "explanation": "The calendar is a hosted service that already refuses a taken slot, so there is no server to run, and 30 bookings a week is well within what it handles.",
+    "notHandled": false
+  }
+]

@@ -1,0 +1,952 @@
+{
+ "recorded_from": "e904ae2b556caf70e20f598b420e428909a96b90ce017454e12b035e3e3472cd",
+ "assessed_at": "2027-01-01T22:43:57+00:00",
+ "models": [
+  "qwen4:35b"
+ ],
+ "prompt_versions": {
+  "rationale": "rationale-2",
+  "link_rationale": "link-rationale-1",
+  "scenario_path": "scenario-path-1",
+  "scenario_outcome": "scenario-outcome-1",
+  "suggestions": "suggestions-1",
+  "overall_review": "overall-review-1"
+ },
+ "replies": {
+  "rationale_runs": [
+   [
+    {
+     "itemId": "R1",
+     "verdict": "weak",
+     "reason": "Quote supports preventing double bookings only; \"reliable record of all bookings\" is an added requirement.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Staff must have a reliable record of all bookings, with no double bookings"
+      },
+      {
+       "source": "problem",
+       "text": "The centre keeps getting double bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "R2",
+     "verdict": "weak",
+     "reason": "\"Many\" overstates \"some\", and phone/in-person booking is not in the cited quote.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Many bookers have no smartphone and book by phone or in person"
+      },
+      {
+       "source": "problem",
+       "text": "some of them don't have smartphones"
+      }
+     ]
+    },
+    {
+     "itemId": "R5",
+     "verdict": "sound",
+     "reason": "The quote records two groups arriving simultaneously, which is what the requirement states.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Two groups sometimes arrive for the same room at once"
+      },
+      {
+       "source": "problem",
+       "text": "both arrived at 10am on Saturday"
+      }
+     ]
+    },
+    {
+     "itemId": "D1-sketch",
+     "verdict": "sound",
+     "reason": "Sketch shows a single shared calendar datastore and nothing beyond the decision.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "One shared online calendar is the only record; the paper book is retired"
+      },
+      {
+       "source": "doc",
+       "text": "Shared booking calendar [datastore]"
+      }
+     ]
+    },
+    {
+     "itemId": "D2",
+     "verdict": "sound",
+     "reason": "Smartphone-less bookers cannot receive app notifications, so SMS follows and is proportionate.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get an SMS confirmation"
+      },
+      {
+       "source": "doc",
+       "text": "Many bookers have no smartphone and book by phone or in person"
+      }
+     ]
+    },
+    {
+     "itemId": "D2-sketch",
+     "verdict": "weak",
+     "reason": "Sketch adds the calendar as confirmation sender, a behaviour D2's text never states.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get an SMS confirmation"
+      },
+      {
+       "source": "doc",
+       "text": "sends confirmation"
+      }
+     ]
+    },
+    {
+     "itemId": "D4-sketch",
+     "verdict": "sound",
+     "reason": "Sketch shows bookings routed through the queue to the calendar, matching the decision, nothing extra.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Send every booking through a message queue so none get lost"
+      },
+      {
+       "source": "doc",
+       "text": "new booking"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "itemId": "R1",
+     "verdict": "weak",
+     "reason": "Quote supports only double bookings; \"reliable record of all bookings\" adds a claim the quote does not make.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "The centre keeps getting double bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "R2",
+     "verdict": "weak",
+     "reason": "\"Many\" overstates \"some\", and booking by phone or in person is not in the cited quote.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "some of them don't have smartphones"
+      }
+     ]
+    },
+    {
+     "itemId": "R5",
+     "verdict": "weak",
+     "reason": "One Saturday instance; the quote names no room and does not establish a recurring pattern.",
+     "quotes": [
+      {
+       "source": "problem",
+       "text": "both arrived at 10am on Saturday"
+      }
+     ]
+    },
+    {
+     "itemId": "D1-sketch",
+     "verdict": "sound",
+     "reason": "Sketch shows only the shared calendar datastore, matching the decision, with nothing extra.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "One shared online calendar is the only record; the paper book is retired"
+      }
+     ]
+    },
+    {
+     "itemId": "D2",
+     "verdict": "sound",
+     "reason": "No smartphone rules out app notification; SMS is proportionate and its per-message cost is acknowledged.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get an SMS confirmation"
+      },
+      {
+       "source": "problem",
+       "text": "some of them don't have smartphones"
+      }
+     ]
+    },
+    {
+     "itemId": "D2-sketch",
+     "verdict": "weak",
+     "reason": "Sketch adds the calendar as confirmation sender; D2's text mentions only SMS to bookers.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get an SMS confirmation"
+      }
+     ]
+    },
+    {
+     "itemId": "D4-sketch",
+     "verdict": "sound",
+     "reason": "Sketch shows desk booking entering the queue then the calendar, exactly the decided flow, nothing extra.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Send every booking through a message queue so none get lost"
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "itemId": "R1",
+     "verdict": "weak",
+     "reason": "Quote evidences double bookings only; \"reliable record of all bookings\" is an addition the quote does not support.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "a reliable record of all bookings"
+      },
+      {
+       "source": "problem",
+       "text": "The centre keeps getting double bookings"
+      }
+     ]
+    },
+    {
+     "itemId": "R2",
+     "verdict": "weak",
+     "reason": "\"Many\" overstates \"some\", and booking by phone or in person is not shown by the cited quote.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Many bookers have no smartphone and book by phone or in person"
+      },
+      {
+       "source": "problem",
+       "text": "some of them don't have smartphones"
+      }
+     ]
+    },
+    {
+     "itemId": "R5",
+     "verdict": "weak",
+     "reason": "One cited instance; \"sometimes\" and \"same room\" are generalisations the quote does not establish.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Two groups sometimes arrive for the same room at once"
+      },
+      {
+       "source": "problem",
+       "text": "both arrived at 10am on Saturday"
+      }
+     ]
+    },
+    {
+     "itemId": "D1-sketch",
+     "verdict": "weak",
+     "reason": "Sketch shows only the calendar node; it does not depict the paper book being retired or the calendar as sole record.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "One shared online calendar is the only record; the paper book is retired"
+      }
+     ]
+    },
+    {
+     "itemId": "D2",
+     "verdict": "sound",
+     "reason": "No smartphone rules out app notification; SMS is a proportionate response to the cited evidence.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get an SMS confirmation"
+      },
+      {
+       "source": "problem",
+       "text": "some of them don't have smartphones"
+      }
+     ]
+    },
+    {
+     "itemId": "D2-sketch",
+     "verdict": "weak",
+     "reason": "Sketch adds the calendar as confirmation sender, a component D2's text never mentions.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Bookers get an SMS confirmation"
+      }
+     ]
+    },
+    {
+     "itemId": "D4-sketch",
+     "verdict": "sound",
+     "reason": "Desk to queue to calendar mirrors the stated decision exactly; no components beyond it appear.",
+     "quotes": [
+      {
+       "source": "doc",
+       "text": "Send every booking through a message queue so none get lost"
+      }
+     ]
+    }
+   ]
+  ],
+  "link_rationale": [
+   {
+    "id": "problem>R1",
+    "verdict": "sound",
+    "reason": "The stated problem of double bookings directly motivates a no-double-booking record requirement.",
+    "quote": "The centre keeps getting double bookings"
+   },
+   {
+    "id": "problem>R2",
+    "verdict": "sound",
+    "reason": "Lack of smartphones supports the requirement that bookers use phone/in-person channels.",
+    "quote": "some of them don't have smartphones"
+   },
+   {
+    "id": "problem>R5",
+    "verdict": "weak",
+    "reason": "The fragment shows two parties arriving at one time but says nothing about the same room, and a single anecdote does not establish 'sometimes'.",
+    "quote": "both arrived at 10am on Saturday"
+   },
+   {
+    "id": "R1>D1",
+    "verdict": "sound",
+    "reason": "A single shared online calendar as the only record satisfies the reliable-record, no-double-booking requirement.",
+    "quote": "One shared online calendar is the only record; the paper book is retired"
+   },
+   {
+    "id": "D1>D1-sketch",
+    "verdict": "sound",
+    "reason": "The sketch's only element is the shared calendar datastore, matching the decision to retire the paper book.",
+    "quote": "Calendar[(\"Shared booking calendar [datastore]\")]"
+   },
+   {
+    "id": "D1-sketch>Calendar",
+    "verdict": "sound",
+    "reason": "The sketch line defines exactly the node named in the target.",
+    "quote": "Calendar[(\"Shared booking calendar [datastore]\")]"
+   },
+   {
+    "id": "R2>D2",
+    "verdict": "sound",
+    "reason": "SMS works on non-smartphone handsets, so it follows from bookers lacking smartphones; the app-notification alternative is correctly rejected.",
+    "quote": "Bookers get an SMS confirmation"
+   },
+   {
+    "id": "D2>D2-sketch",
+    "verdict": "sound",
+    "reason": "The sketch shows an SMS confirmation reaching the booker, which is what the decision commits to.",
+    "quote": "SMS --> Booker[\"Booker [person]\"]"
+   },
+   {
+    "id": "D2-sketch>Calendar",
+    "verdict": "sound",
+    "reason": "The sketch line declares the shared calendar node named in the target.",
+    "quote": "Calendar[(\"Shared booking calendar [datastore]\")]"
+   },
+   {
+    "id": "D2-sketch>SMS",
+    "verdict": "sound",
+    "reason": "The sketch line declares the SMS confirmation node named in the target.",
+    "quote": "SMS[\"SMS confirmation [external]\"]"
+   },
+   {
+    "id": "R1>D3",
+    "verdict": "sound",
+    "reason": "Blocking a taken slot is a direct mechanism for preventing the double bookings R1 forbids.",
+    "quote": "A taken slot blocks any second booking for the same room and time"
+   },
+   {
+    "id": "D4>D4-sketch",
+    "verdict": "sound",
+    "reason": "The sketch routes every new booking through a message queue into the calendar, matching the decision.",
+    "quote": "Send every booking through a message queue so none get lost"
+   },
+   {
+    "id": "D4-sketch>Desk",
+    "verdict": "sound",
+    "reason": "The sketch line declares the desk computer node named in the target.",
+    "quote": "Desk[\"Desk computer [system]\"]"
+   },
+   {
+    "id": "D4-sketch>Queue",
+    "verdict": "sound",
+    "reason": "The sketch line declares the message queue node named in the target.",
+    "quote": "Queue[\"Message queue\"]"
+   },
+   {
+    "id": "D4-sketch>Calendar",
+    "verdict": "sound",
+    "reason": "The sketch line declares the shared calendar datastore node named in the target.",
+    "quote": "Calendar[(\"Shared booking calendar [datastore]\")]"
+   }
+  ],
+  "scenario_path": [
+   {
+    "scenarioId": "sc.clash",
+    "decision": "sound",
+    "diagram": "weak",
+    "justification": "weak",
+    "reasons": {
+     "decision": "D3 directly blocks a second booking for the same room and time, which is exactly the clash outcome required.",
+     "diagram": "The shared calendar is the right anchor, but no check point or refusal path is drawn; both bookings pass through the queue and nothing carries a 'slot taken' back to the second booker.",
+     "justification": "The one-liner names the refusal but never says when the check happens or how the turned-away person is told the slot is taken."
+    },
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "A taken slot blocks any second booking for the same room and time"
+     },
+     {
+      "source": "answer",
+      "text": "The calendar refuses a second booking for a taken slot."
+     }
+    ]
+   },
+   {
+    "scenarioId": "sc.no-smartphone",
+    "decision": "sound",
+    "diagram": "sound",
+    "justification": "weak",
+    "reasons": {
+     "decision": "SMS is a channel a non-smartphone user can actually receive, so D2 answers the confirmation question for this booker.",
+     "diagram": "The selected boxes and sketch (calendar -> SMS confirmation -> Booker) express the chosen confirmation path end to end.",
+     "justification": "The one-liner only restates the outcome; it does not explain how the phone booking reaches the record or why SMS suits a booker without a smartphone."
+    },
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "Bookers get an SMS confirmation"
+     },
+     {
+      "source": "answer",
+      "text": "She gets an SMS confirmation."
+     }
+    ]
+   }
+  ],
+  "scenario_outcome": [
+   {
+    "scenarioId": "sc.clash",
+    "verdict": "handled",
+    "reason": "D3 blocks double bookings and the shared booking calendar is the single source, covering both questions.",
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "The calendar refuses a second booking for a taken slot."
+     },
+     {
+      "source": "doc",
+      "text": "A taken slot blocks any second booking for the same room and time"
+     }
+    ]
+   },
+   {
+    "scenarioId": "sc.no-smartphone",
+    "verdict": "partly",
+    "reason": "SMS confirmation covers non-smartphone bookers, but no picked decision or one-liner covers staff entering phone/walk-in bookings.",
+    "quotes": [
+     {
+      "source": "answer",
+      "text": "She gets an SMS confirmation."
+     },
+     {
+      "source": "doc",
+      "text": "Bookers get an SMS confirmation"
+     }
+    ]
+   }
+  ],
+  "overall_review": [
+   {
+    "id": "functional-suitability",
+    "verdict": "weak",
+    "summary": "The design blocks double bookings and reaches phone-only bookers, but leaves the instant online confirmation requirement with no function and never addresses how phone bookings get lost.",
+    "strengths": [
+     {
+      "point": "A hard slot block is the direct answer to the double-booking problem.",
+      "refs": [
+       "D3",
+       "R1",
+       "R5"
+      ],
+      "quote": "A taken slot blocks any second booking for the same room and time"
+     },
+     {
+      "point": "SMS confirmation reaches bookers who have no smartphone.",
+      "refs": [
+       "D2",
+       "R2"
+      ],
+      "quote": "Bookers get an SMS confirmation"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "R3 asks for instant online confirmation, but the only booking path in the diagram is a member of staff typing at a desk; no online booking function exists.",
+      "refs": [
+       "R3",
+       "Desk",
+       "Staff"
+      ],
+      "quote": "Bookings must be confirmed instantly online"
+     },
+     {
+      "point": "The stated root cause — phone bookings on sticky notes getting lost — is carried into no requirement or decision.",
+      "refs": [
+       "kp.root-cause"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Add a booker-facing online booking box between Booker and the calendar, or drop R3 from the requirements.",
+      "refs": [
+       "R3",
+       "Booker",
+       "Calendar"
+      ],
+      "quote": null
+     },
+     {
+      "point": "Write a requirement for capturing a phone booking at the point of the call so nothing is written down twice or lost.",
+      "refs": [
+       "kp.root-cause",
+       "Staff",
+       "Desk"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "performance-efficiency",
+    "verdict": "weak",
+    "summary": "A message queue is introduced for load with no volume, latency or capacity figure anywhere in the design.",
+    "strengths": [
+     {
+      "point": "The queue does decouple the desk from the calendar so a booking is not dropped if the calendar is slow.",
+      "refs": [
+       "D4",
+       "Queue",
+       "Calendar"
+      ],
+      "quote": "Send every booking through a message queue so none get lost"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "The justification is a vague claim about busyness while the actual volume of about 30 bookings a week was never captured.",
+      "refs": [
+       "D4",
+       "kp.volume"
+      ],
+      "quote": "the centre is busy"
+     },
+     {
+      "point": "No time behaviour is stated for the confirmation R3 demands; the queue adds a hop with no latency target.",
+      "refs": [
+       "R3",
+       "Queue"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Record expected bookings per week and peak concurrency, then keep or remove the queue against that number.",
+      "refs": [
+       "kp.volume",
+       "D4"
+      ],
+      "quote": null
+     },
+     {
+      "point": "Write a confirmation latency requirement and check the queue-to-calendar-to-SMS path meets it.",
+      "refs": [
+       "R3",
+       "Queue",
+       "SMS"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "compatibility",
+    "verdict": "weak",
+    "summary": "The design shows an external SMS service and a shared calendar but decides nothing about how either is reached or how the retired paper book is left behind.",
+    "strengths": [
+     {
+      "point": "The SMS provider is modelled as an external system rather than folded into the design.",
+      "refs": [
+       "D2",
+       "SMS"
+      ],
+      "quote": "SMS confirmation [external]"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "No decision names the calendar or how the few staff and volunteers share one computer, which the checks flagged as missed.",
+      "refs": [
+       "D1",
+       "Calendar",
+       "kp.staff"
+      ],
+      "quote": null
+     },
+     {
+      "point": "The calendar-to-printer edge has no stated purpose, so who consumes the printed schedule is unknown.",
+      "refs": [
+       "Printer",
+       "Calendar"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Name the calendar platform and the access model for shared desk use.",
+      "refs": [
+       "D1",
+       "Calendar",
+       "kp.staff"
+      ],
+      "quote": null
+     },
+     {
+      "point": "State what the printed weekly schedule is for and who reads it, or remove the Printer box.",
+      "refs": [
+       "Printer"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "interaction-capability",
+    "verdict": "weak",
+    "summary": "Error protection is built into the slot rule and SMS suits non-smartphone users, but nothing designs what the booker or the desk staff actually see.",
+    "strengths": [
+     {
+      "point": "Blocking a taken slot is error protection built into the system rather than left to staff memory.",
+      "refs": [
+       "D3"
+      ],
+      "quote": "A taken slot blocks any second booking for the same room and time"
+     },
+     {
+      "point": "SMS is chosen over app notification so bookers without smartphones are not excluded.",
+      "refs": [
+       "D2",
+       "R2"
+      ],
+      "quote": "Instead of: an app notification"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "The booker has no channel of their own; every interaction is mediated by desk staff, so booker operability is undefined.",
+      "refs": [
+       "Booker",
+       "Staff"
+      ],
+      "quote": "calls or walks in"
+     },
+     {
+      "point": "No design for the desk entry screen or for how a refused booking is communicated back to the booker.",
+      "refs": [
+       "Desk",
+       "Staff",
+       "D3"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Specify the desk screen's behaviour when a slot is taken, including the message passed back to the booker.",
+      "refs": [
+       "Desk",
+       "D3",
+       "Booker"
+      ],
+      "quote": null
+     },
+     {
+      "point": "Add a booking-entry box for the desk computer so the staff interaction is designed rather than assumed.",
+      "refs": [
+       "Desk",
+       "Staff"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "reliability",
+    "verdict": "weak",
+    "summary": "A single online calendar is the only record with no fallback, and the one loss-prevention decision rests on an unverified claim.",
+    "strengths": [
+     {
+      "point": "Routing bookings through a queue is aimed squarely at not losing them.",
+      "refs": [
+       "D4",
+       "Queue"
+      ],
+      "quote": "Send every booking through a message queue so none get lost"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "Retiring the paper book while making the calendar the only record leaves no record at all when the connection is down, and the design names this as a trade-off without mitigating it.",
+      "refs": [
+       "D1",
+       "Calendar"
+      ],
+      "quote": "staff need to be online to book"
+     },
+     {
+      "point": "No availability target, backup or recovery path is stated for the single datastore.",
+      "refs": [
+       "D1",
+       "Calendar"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Decide and write what the desk does when the calendar is unreachable — offline capture that replays, or a printed fallback.",
+      "refs": [
+       "D1",
+       "Calendar",
+       "Desk"
+      ],
+      "quote": null
+     },
+     {
+      "point": "State the backup and restore expectation for the calendar as the sole record of bookings.",
+      "refs": [
+       "D1",
+       "Calendar"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "security",
+    "verdict": "not_addressed",
+    "summary": "The design says nothing about who may read or write the calendar, or about protecting booker contact details."
+   },
+   {
+    "id": "maintainability",
+    "verdict": "adequate",
+    "summary": "The queue and the datastore give some separation and the decisions record trade-offs, but nothing addresses testing or safe change.",
+    "strengths": [
+     {
+      "point": "Putting a queue between the desk and the calendar keeps booking entry independent of the record.",
+      "refs": [
+       "D4",
+       "Queue",
+       "Calendar"
+      ],
+      "quote": "Send every booking through a message queue so none get lost"
+     },
+     {
+      "point": "Decisions record their trade-offs, which makes the consequences of each choice reviewable.",
+      "refs": [
+       "D1",
+       "D3"
+      ],
+      "quote": "Trade-off: staff need to be online to book"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "The Printer box appears with no decision behind it and no explanation of its edges.",
+      "refs": [
+       "Printer"
+      ],
+      "quote": null
+     },
+     {
+      "point": "No decision states how the booking rule or the calendar integration would be tested.",
+      "refs": [
+       "D3",
+       "Calendar"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Give the Printer a decision with a Because: line, or delete it from the diagram.",
+      "refs": [
+       "Printer"
+      ],
+      "quote": null
+     },
+     {
+      "point": "Write the interface the queue and the calendar must honour so either can be changed without touching the desk.",
+      "refs": [
+       "Queue",
+       "Calendar",
+       "D4"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "flexibility",
+    "verdict": "weak",
+    "summary": "The only growth-oriented choice is a queue justified by busyness, while the real volume and any need to swap components go unexamined.",
+    "strengths": [
+     {
+      "point": "The queue leaves room to add booking sources later without reworking the desk.",
+      "refs": [
+       "D4",
+       "Queue"
+      ],
+      "quote": "Send every booking through a message queue so none get lost"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "The scale claim is unsupported: about 30 bookings a week was never captured, so the queue is sized against nothing.",
+      "refs": [
+       "D4",
+       "kp.volume"
+      ],
+      "quote": "the centre is busy"
+     },
+     {
+      "point": "No decision covers replacing the calendar or the SMS provider, or what happens as booking volume grows.",
+      "refs": [
+       "Calendar",
+       "SMS"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "Write the expected growth in bookings and re-check whether the queue earns its place at that size.",
+      "refs": [
+       "kp.volume",
+       "D4"
+      ],
+      "quote": null
+     },
+     {
+      "point": "Record whether the calendar and the SMS gateway can be swapped without rework.",
+      "refs": [
+       "Calendar",
+       "SMS"
+      ],
+      "quote": null
+     }
+    ]
+   },
+   {
+    "id": "safety",
+    "verdict": "weak",
+    "summary": "The arrival clash is blocked at booking time but nothing warns anyone at the door, and no fail-safe behaviour is defined.",
+    "strengths": [
+     {
+      "point": "The slot block removes the double-booking condition before two groups can be promised the same room.",
+      "refs": [
+       "D3",
+       "R5"
+      ],
+      "quote": "A taken slot blocks any second booking for the same room and time"
+     }
+    ],
+    "weaknesses": [
+     {
+      "point": "R5 is about two groups arriving at once, yet the design has no check or warning at the point of arrival.",
+      "refs": [
+       "R5",
+       "Printer"
+      ],
+      "quote": "Two groups sometimes arrive for the same room at once"
+     },
+     {
+      "point": "No fail-safe behaviour is defined for the desk when the calendar cannot be read.",
+      "refs": [
+       "D1",
+       "Desk"
+      ],
+      "quote": null
+     }
+    ],
+    "improvements": [
+     {
+      "point": "State how desk staff verify an arriving group against the schedule, and make that the reason the printed schedule exists.",
+      "refs": [
+       "Printer",
+       "R5",
+       "Staff"
+      ],
+      "quote": null
+     },
+     {
+      "point": "Write the fail-safe rule for the desk when the calendar is unavailable, so staff do not double-book by default.",
+      "refs": [
+       "D1",
+       "D3",
+       "Desk"
+      ],
+      "quote": null
+     }
+    ]
+   }
+  ],
+  "suggestions": [
+   {
+    "stage": "traceability",
+    "text": "Next time, map every key point to a requirement and decision: the single paper book, the ~30 bookings a week, the shared computer, and the sticky-note cause all reached nothing.",
+    "refs": [
+     "kp.paper-book",
+     "kp.volume",
+     "kp.staff",
+     "kp.root-cause"
+    ]
+   },
+   {
+    "stage": "rationale",
+    "text": "Fill the Instead of: and Because: fields for D1 and D4 so they can be checked, and trim R1 and R2 to quotes that actually carry the claim.",
+    "refs": [
+     "D1",
+     "D4",
+     "R1",
+     "R2"
+    ]
+   },
+   {
+    "stage": "scenario_adequacy",
+    "text": "For sc.right-size nothing was picked: choose a decision whose sketch shows the calendar holding a week's bookings, and for sc.clash include Calendar in the picked sketch.",
+    "refs": [
+     "sc.right-size",
+     "sc.clash",
+     "Calendar"
+    ]
+   }
+  ]
+ }
+}

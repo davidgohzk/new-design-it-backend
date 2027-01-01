@@ -1,0 +1,778 @@
+openapi: 3.0.3
+info:
+  title: Design_it API
+  version: '1'
+paths:
+  /api/assessments:
+    post:
+      operationId: assess_design
+      description: Streams `progress` events, then one `result` or `error` event.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Submission'
+        required: true
+      responses:
+        '200':
+          content:
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/AssessmentEventData'
+          description: The data of each event.
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/cases:
+    get:
+      operationId: list_cases
+      tags:
+      - api
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseList'
+          description: ''
+  /api/cases/{case_id}:
+    get:
+      operationId: get_case
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Case'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/cases/{case_id}/examples:
+    get:
+      operationId: list_examples
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExampleList'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/cases/{case_id}/examples/{name}:
+    get:
+      operationId: get_example
+      parameters:
+      - in: path
+        name: case_id
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: name
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Example'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+components:
+  schemas:
+    Answer:
+      type: object
+      properties:
+        scenarioId:
+          type: string
+          maxLength: 100
+        decisionIds:
+          type: array
+          items:
+            type: string
+            maxLength: 100
+          maxItems: 50
+        nodeIds:
+          type: array
+          items:
+            type: string
+            maxLength: 100
+          maxItems: 100
+        explanation:
+          type: string
+          maxLength: 300
+        notHandled:
+          type: boolean
+          default: false
+      required:
+      - decisionIds
+      - explanation
+      - nodeIds
+      - scenarioId
+    AssessmentEventData:
+      oneOf:
+      - $ref: '#/components/schemas/Progress'
+      - $ref: '#/components/schemas/Result'
+      - $ref: '#/components/schemas/ErrorDetail'
+    Backup:
+      type: object
+      properties:
+        outcome:
+          $ref: '#/components/schemas/OutcomeEnum'
+        reason:
+          type: string
+          nullable: true
+        quotes:
+          type: array
+          items:
+            type: string
+      required:
+      - outcome
+      - quotes
+      - reason
+    Case:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        clientName:
+          type: string
+        clientRole:
+          type: string
+        summary:
+          type: string
+        problemMarkdown:
+          type: string
+        scenarios:
+          type: array
+          items:
+            $ref: '#/components/schemas/Scenario'
+      required:
+      - clientName
+      - clientRole
+      - id
+      - problemMarkdown
+      - scenarios
+      - summary
+      - title
+    CaseList:
+      type: object
+      properties:
+        cases:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseSummary'
+      required:
+      - cases
+    CaseSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        clientName:
+          type: string
+        clientRole:
+          type: string
+        summary:
+          type: string
+      required:
+      - clientName
+      - clientRole
+      - id
+      - summary
+      - title
+    Characteristic:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        verdict:
+          $ref: '#/components/schemas/ReviewVerdictEnum'
+        summary:
+          type: string
+        strengths:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewPoint'
+        weaknesses:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewPoint'
+        improvements:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewPoint'
+      required:
+      - id
+      - improvements
+      - label
+      - strengths
+      - summary
+      - verdict
+      - weaknesses
+    CheckEnum:
+      enum:
+      - traceability
+      - rationale
+      - link_rationale
+      - scenario_outcome
+      - scenario_path
+      - overall_review
+      - suggestions
+      type: string
+      description: |-
+        * `traceability` - traceability
+        * `rationale` - rationale
+        * `link_rationale` - link_rationale
+        * `scenario_outcome` - scenario_outcome
+        * `scenario_path` - scenario_path
+        * `overall_review` - overall_review
+        * `suggestions` - suggestions
+    Error:
+      type: object
+      description: Describes what errors.py sends.
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorDetail'
+      required:
+      - error
+    ErrorDetail:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+      - code
+      - message
+    Example:
+      type: object
+      properties:
+        name:
+          type: string
+        document:
+          type: string
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Answer'
+          readOnly: true
+        result:
+          $ref: '#/components/schemas/Result'
+      required:
+      - answers
+      - document
+      - name
+      - result
+    ExampleList:
+      type: object
+      properties:
+        examples:
+          type: array
+          items:
+            type: string
+      required:
+      - examples
+    GoodAnswer:
+      type: object
+      properties:
+        scenarioId:
+          type: string
+        question:
+          type: string
+        notes:
+          type: string
+      required:
+      - notes
+      - question
+      - scenarioId
+    JudgeEnum:
+      enum:
+      - rationale
+      - link_rationale
+      - scenario_outcome
+      - scenario_path
+      - overall_review
+      - suggestions
+      type: string
+      description: |-
+        * `rationale` - rationale
+        * `link_rationale` - link_rationale
+        * `scenario_outcome` - scenario_outcome
+        * `scenario_path` - scenario_path
+        * `overall_review` - overall_review
+        * `suggestions` - suggestions
+    KeyPoint:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        state:
+          $ref: '#/components/schemas/StateEnum'
+        requirementIds:
+          type: array
+          items:
+            type: string
+        decisionIds:
+          type: array
+          items:
+            type: string
+      required:
+      - decisionIds
+      - id
+      - label
+      - requirementIds
+      - state
+    KeyPointAnswer:
+      type: object
+      properties:
+        id:
+          type: string
+        passages:
+          type: array
+          items:
+            type: string
+      required:
+      - id
+      - passages
+    KindEnum:
+      enum:
+      - requirement
+      - decision
+      - sketch
+      type: string
+      description: |-
+        * `requirement` - requirement
+        * `decision` - decision
+        * `sketch` - sketch
+    LayerEnum:
+      enum:
+      - traceability
+      - rationale
+      - scenario_adequacy
+      type: string
+      description: |-
+        * `traceability` - traceability
+        * `rationale` - rationale
+        * `scenario_adequacy` - scenario_adequacy
+    Link:
+      type: object
+      properties:
+        id:
+          type: string
+        source:
+          type: string
+        target:
+          type: string
+        verdict:
+          $ref: '#/components/schemas/VerdictEnum'
+        reason:
+          type: string
+        quote:
+          type: string
+          nullable: true
+      required:
+      - id
+      - quote
+      - reason
+      - source
+      - target
+      - verdict
+    OutcomeEnum:
+      enum:
+      - handled
+      - partly
+      - not_handled
+      - uncertain
+      type: string
+      description: |-
+        * `handled` - handled
+        * `partly` - partly
+        * `not_handled` - not_handled
+        * `uncertain` - uncertain
+    Path:
+      type: object
+      properties:
+        outcome:
+          $ref: '#/components/schemas/OutcomeEnum'
+        decision:
+          $ref: '#/components/schemas/PathPart'
+        diagram:
+          $ref: '#/components/schemas/PathPart'
+        justification:
+          $ref: '#/components/schemas/PathPart'
+        quotes:
+          type: array
+          items:
+            type: string
+      required:
+      - decision
+      - diagram
+      - justification
+      - outcome
+      - quotes
+    PathPart:
+      type: object
+      properties:
+        verdict:
+          $ref: '#/components/schemas/VerdictEnum'
+        reason:
+          type: string
+      required:
+      - reason
+      - verdict
+    Progress:
+      type: object
+      properties:
+        check:
+          $ref: '#/components/schemas/CheckEnum'
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+      required:
+      - check
+      - status
+    Rationale:
+      type: object
+      properties:
+        itemId:
+          type: string
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        verdict:
+          $ref: '#/components/schemas/RationaleVerdictEnum'
+        reason:
+          type: string
+          nullable: true
+        quotes:
+          type: array
+          items:
+            type: string
+        runs:
+          type: array
+          items:
+            $ref: '#/components/schemas/VerdictEnum'
+      required:
+      - itemId
+      - kind
+      - quotes
+      - reason
+      - runs
+      - verdict
+    RationaleVerdictEnum:
+      enum:
+      - sound
+      - weak
+      - unsound
+      - uncertain
+      - not_judged
+      type: string
+      description: |-
+        * `sound` - sound
+        * `weak` - weak
+        * `unsound` - unsound
+        * `uncertain` - uncertain
+        * `not_judged` - not_judged
+    Result:
+      type: object
+      description: |-
+        Sent only after the engineer submits, so unlike the case endpoints it may show the answers, unless
+        SHOW_ANSWERS is off.
+      properties:
+        caseId:
+          type: string
+        assessedAt:
+          type: string
+          format: date-time
+        models:
+          type: array
+          items:
+            type: string
+        promptVersions:
+          type: object
+          additionalProperties:
+            type: string
+        failedChecks:
+          type: array
+          items:
+            $ref: '#/components/schemas/JudgeEnum'
+        traceability:
+          $ref: '#/components/schemas/Traceability'
+        rationale:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rationale'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+          nullable: true
+        scenarios:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScenarioResult'
+        overallReview:
+          type: array
+          items:
+            $ref: '#/components/schemas/Characteristic'
+          nullable: true
+        suggestions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Suggestion'
+        discardedQuotes:
+          type: integer
+        keyPointPassages:
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyPointAnswer'
+          readOnly: true
+        goodAnswers:
+          type: array
+          items:
+            $ref: '#/components/schemas/GoodAnswer'
+          readOnly: true
+      required:
+      - assessedAt
+      - caseId
+      - discardedQuotes
+      - failedChecks
+      - goodAnswers
+      - keyPointPassages
+      - links
+      - models
+      - overallReview
+      - promptVersions
+      - rationale
+      - scenarios
+      - suggestions
+      - traceability
+    ReviewPoint:
+      type: object
+      properties:
+        point:
+          type: string
+        refs:
+          type: array
+          items:
+            type: string
+        quote:
+          type: string
+          nullable: true
+      required:
+      - point
+      - quote
+      - refs
+    ReviewVerdictEnum:
+      enum:
+      - strong
+      - adequate
+      - weak
+      - not_addressed
+      type: string
+      description: |-
+        * `strong` - strong
+        * `adequate` - adequate
+        * `weak` - weak
+        * `not_addressed` - not_addressed
+    Scenario:
+      type: object
+      properties:
+        id:
+          type: string
+        given:
+          type: string
+        when:
+          type: string
+        then:
+          type: string
+      required:
+      - given
+      - id
+      - then
+      - when
+    ScenarioResult:
+      type: object
+      properties:
+        scenarioId:
+          type: string
+        outcome:
+          $ref: '#/components/schemas/OutcomeEnum'
+        pickProblems:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        path:
+          allOf:
+          - $ref: '#/components/schemas/Path'
+          nullable: true
+        backup:
+          allOf:
+          - $ref: '#/components/schemas/Backup'
+          nullable: true
+      required:
+      - backup
+      - outcome
+      - path
+      - pickProblems
+      - scenarioId
+    StateEnum:
+      enum:
+      - missed
+      - unused
+      - not_drawn
+      - carried_through
+      type: string
+      description: |-
+        * `missed` - missed
+        * `unused` - unused
+        * `not_drawn` - not_drawn
+        * `carried_through` - carried_through
+    StatusEnum:
+      enum:
+      - running
+      - done
+      - skipped
+      - failed
+      type: string
+      description: |-
+        * `running` - running
+        * `done` - done
+        * `skipped` - skipped
+        * `failed` - failed
+    Submission:
+      type: object
+      properties:
+        caseId:
+          type: string
+          maxLength: 100
+        document:
+          type: string
+          maxLength: 30000
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Answer'
+      required:
+      - answers
+      - caseId
+      - document
+    Suggestion:
+      type: object
+      properties:
+        layer:
+          $ref: '#/components/schemas/LayerEnum'
+        text:
+          type: string
+        refs:
+          type: array
+          items:
+            type: string
+      required:
+      - layer
+      - refs
+      - text
+    Traceability:
+      type: object
+      properties:
+        keyPoints:
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyPoint'
+        uncitedRequirements:
+          type: array
+          items:
+            type: string
+        unsupportedDecisions:
+          type: array
+          items:
+            type: string
+        unjustifiedNodes:
+          type: array
+          items:
+            type: string
+        unexplainedEdges:
+          type: array
+          items:
+            type: object
+            additionalProperties:
+              type: string
+          readOnly: true
+      required:
+      - keyPoints
+      - uncitedRequirements
+      - unexplainedEdges
+      - unjustifiedNodes
+      - unsupportedDecisions
+    VerdictEnum:
+      enum:
+      - sound
+      - weak
+      - unsound
+      - uncertain
+      type: string
+      description: |-
+        * `sound` - sound
+        * `weak` - weak
+        * `unsound` - unsound
+        * `uncertain` - uncertain

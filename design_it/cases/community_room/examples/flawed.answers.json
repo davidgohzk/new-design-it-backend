@@ -1,0 +1,32 @@
+[
+  {
+    "scenarioId": "sc.clash",
+    "decisionIds": [
+      "D3"
+    ],
+    "nodeIds": [
+      "Calendar"
+    ],
+    "explanation": "The calendar refuses a second booking for a taken slot.",
+    "notHandled": false
+  },
+  {
+    "scenarioId": "sc.no-smartphone",
+    "decisionIds": [
+      "D2"
+    ],
+    "nodeIds": [
+      "SMS",
+      "Booker"
+    ],
+    "explanation": "She gets an SMS confirmation.",
+    "notHandled": false
+  },
+  {
+    "scenarioId": "sc.right-size",
+    "decisionIds": [],
+    "nodeIds": [],
+    "explanation": "",
+    "notHandled": true
+  }
+]
