@@ -76,6 +76,16 @@ CACHES = {
     }
 }
 
+# With DEBUG off, Django only emails errors to admins, so without this a crash leaves no trace.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"plain": {"format": "%(levelname)s %(name)s: %(message)s"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "plain"}},
+    "root": {"handlers": ["console"], "level": "WARNING"},
+    "loggers": {"django": {"handlers": [], "level": "WARNING"}},
+}
+
 ROOT_URLCONF = "config.urls"
 ASGI_APPLICATION = "config.asgi.application"
 
@@ -96,7 +106,8 @@ REST_FRAMEWORK = {
         "design_it.core.throttling.PerMinuteThrottle",
         "design_it.core.throttling.PerDayThrottle",
     ],
-    # Key the limit on the address uvicorn resolved, not the raw X-Forwarded-For a client can forge.
+    # Key the limit on the address uvicorn resolved.
+    # shortcut: a client can dodge the limit by forging X-Forwarded-For, upgrade if the service is abused.
     "NUM_PROXIES": 0,
 }
 
